@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 07 — Policy lifecycle"
 run_quiet 'openshell sandbox delete life'
-run 'openshell sandbox create --name life --from openshell-training/tools:0.1.4 --policy labs/07-policy-lifecycle/policy.yaml --no-auto-providers --detach'
+run 'openshell sandbox create --name life --from openshell-training/tools:0.1.12 --policy labs/07-policy-lifecycle/policy.yaml --no-auto-providers --detach'
 run "openshell policy get life --base | sed -n '/network_policies/,\$p'"
 say "Preview, then apply and verify"
 run "openshell policy update life --rule-name example --binary /usr/bin/curl --add-endpoint example.com:443 --dry-run | tail -8"

@@ -1,0 +1,14 @@
+# Lab 22: a gateway.d drop-in for persistent Docker workspaces and in-place
+# image updates (0.1.10+). Copy to ~/.config/openshell/gateway.d/70-updates.toml,
+# preflight, then restart the openshell-gateway user service.
+[openshell]
+version = 2
+
+[openshell.gateway]
+# Allow SandboxUpdates/UpdateSandbox. Always on from 0.1.13; needed here.
+enable_sandbox_updates = true
+
+[openshell.drivers.docker]
+# New sandboxes keep /sandbox in a named Docker volume that the driver owns.
+# Existing sandboxes are not migrated.
+persist_workspace = true

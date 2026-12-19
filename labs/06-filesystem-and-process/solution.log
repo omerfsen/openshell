@@ -1,4 +1,4 @@
-Script started on 2026-10-17 13:02:41+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/06-filesystem-and-process/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:10:06+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/06-filesystem-and-process/solution.sh" <not executed on terminal>]
 
 [36m# Lab 06 — Filesystem and process controls[0m
 [32m$ [0m[1mopenshell sandbox delete fs[0m
@@ -27,8 +27,33 @@ process:
   run_as_group: "1000"
 
 network_policies: {}
-[32m$ [0m[1mopenshell sandbox create --name fs --from openshell-training/tools:0.1.4 --policy labs/06-filesystem-and-process/policy.yaml --no-auto-providers --detach[0m
-                                                                                                              [36;1mCreated sandbox:[0m [1mfs[0m                                                                                                                                                                                                         [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K
+[32m$ [0m[1mopenshell sandbox create --name fs --from openshell-training/tools:0.1.12 --policy labs/06-filesystem-and-process/policy.yaml --no-auto-providers --detach[0m
+                                                                                                              [36;1mCreated sandbox:[0m [1mfs[0m                                                                                                                                                                                                         [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠙[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠚[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K
 [36m# Probe the Landlock boundary[0m
 [32m$ [0m[1mopenshell sandbox exec -n fs -- sh -c 'id; echo a > ~/w && echo home: writable; echo b > /tmp/w && echo tmp: writable; echo c > /etc/x || echo etc: read-only'[0m
 ^@uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev)
@@ -63,22 +88,22 @@ Error:   [31m×[0m code: 'Client specified an invalid argument', message: "fil
 [36m# Recreate the sandbox to apply startup sections[0m
 [32m$ [0m[1mopenshell sandbox delete fs[0m
 [32;1m✓[0m Sandbox fs deletion accepted; cleanup is pending
-[32m$ [0m[1msleep 2; openshell sandbox create --name fs --from openshell-training/tools:0.1.4 --policy /tmp/fs-add.yaml --no-auto-providers --detach[0m
+[32m$ [0m[1msleep 2; openshell sandbox create --name fs --from openshell-training/tools:0.1.12 --policy /tmp/fs-add.yaml --no-auto-providers --detach[0m
                                                                                                               [36;1mCreated sandbox:[0m [1mfs[0m                                                                                                                                                                                                         [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
@@ -88,18 +113,12 @@ Error:   [31m×[0m code: 'Client specified an invalid argument', message: "fil
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K[32m$ [0m[1mopenshell sandbox exec -n fs -- ls /opt && echo "/opt is visible now"[0m
 /opt is visible now
 
 [36m# Clean up[0m
 [32m$ [0m[1mopenshell sandbox delete fs[0m
-[32;1m✓[0m Sandbox fs deletion accepted; cleanup is pending
+[32;1m✓[0m Deleted sandbox fs
 
-Script done on 2026-10-17 13:04:12+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:11:35+00:00 [COMMAND_EXIT_CODE="0"]

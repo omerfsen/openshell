@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 16 — Protocol-aware rules"
 run_quiet 'openshell sandbox delete proto'
-run 'openshell sandbox create --name proto --from openshell-training/tools:0.1.4 --no-auto-providers --detach'
+run 'openshell sandbox create --name proto --from openshell-training/tools:0.1.12 --no-auto-providers --detach'
 run 'openshell policy set proto --policy labs/16-protocol-rules/policy.yaml --wait'
 say "GraphQL: queries yes, mutations no"
 run "openshell sandbox exec -n proto -- curl -s -X POST https://countries.trevorblades.com/graphql -H 'Content-Type: application/json' -d '{\"query\":\"query { country(code:\\\"TR\\\") { name capital } }\"}'; echo"

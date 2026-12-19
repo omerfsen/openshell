@@ -1,6 +1,6 @@
 # Lab 01 — Install OpenShell and meet the gateway
 
-**Goal:** install OpenShell **0.1.4**, understand what the installer put on the machine, and
+**Goal:** install OpenShell **0.1.12**, understand what the installer put on the machine, and
 learn to inspect and configure the gateway.
 **Time:** ~15 minutes. **Prerequisite:** [Lab 00](../00-prepare-ubuntu/README.md).
 
@@ -36,17 +36,17 @@ OpenShell has a small number of moving parts. You will meet all of them in this 
 
 ## 1. Install a pinned version
 
-The course is written and tested against **OpenShell 0.1.4**. Pin it so a newer weekly
+The course is written and tested against **OpenShell 0.1.12**. Pin it so a newer weekly
 release does not change the behavior under your feet:
 
 ```shell
-curl -LsSf https://raw.githubusercontent.com/NVIDIA/OpenShell/v0.1.4/install.sh |
-  OPENSHELL_VERSION=v0.1.4 sh
+curl -LsSf https://raw.githubusercontent.com/ai-openshell/openshell/v0.1.12/install.sh |
+  OPENSHELL_VERSION=v0.1.12 sh
 ```
 
 The installer, on Ubuntu:
 
-1. downloads the `openshell_0.1.4-1_<arch>.deb` package from the GitHub release and installs
+1. downloads the `openshell_0.1.12-1_<arch>.deb` package from the GitHub release and installs
    it with `apt`, which gives you `/usr/bin/openshell`, `/usr/bin/openshell-gateway`, and
    `/usr/bin/openshell-prover`;
 2. enables and starts the `openshell-gateway` systemd **user** unit;
@@ -57,7 +57,7 @@ Read the script before piping it to `sh` if you prefer: `curl -LsSf <url> | less
 ## 2. Verify
 
 ```shell
-openshell --version          # openshell 0.1.4
+openshell --version          # openshell 0.1.12
 openshell status
 ```
 
@@ -68,7 +68,7 @@ Server Status
   Server: https://127.0.0.1:17670
   Status: Connected
   Authentication: Authenticated (mTLS transport)
-  Version: 0.1.4
+  Version: 0.1.12
 ```
 
 If `status` says `No gateway configured`, register it yourself. This is the step the
@@ -89,13 +89,16 @@ journalctl --user -u openshell-gateway -n 50
 ```
 
 `gateway info` should list `docker` under **Compute drivers**. The gateway auto-detected the
-Docker socket.
+Docker socket. Since 0.1.11 each compute driver is its own program that the gateway starts:
+the package installs them in `/usr/libexec/openshell/` (`openshell-driver-docker`,
+`-podman`, `-vm`), and `gateway info` lists the Docker one as an extension.
 
 Where things live:
 
 | Path | What |
 |---|---|
 | `~/.config/openshell/gateway.toml` | Optional gateway config. Absent means built-in defaults. |
+| `~/.config/openshell/gateway.d/*.toml` | Optional drop-in configs merged over it, in name order (0.1.12+; Labs 19 and 21) |
 | `~/.config/openshell/gateway.env` | Optional environment for the service |
 | `~/.config/openshell/gateways/` | CLI gateway registrations |
 | `~/.local/state/openshell/` | Gateway database and TLS material (CA, server, client certs) |

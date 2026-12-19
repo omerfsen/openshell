@@ -18,13 +18,14 @@ objects:
 
 Inside the sandbox the env var holds an **opaque placeholder** like
 `openshell:resolve:env:v805…_DEMO_API_TOKEN`. When a request **to an endpoint the profile
-authorizes** carries the placeholder (in a header, Basic auth, query, or path), the
-supervisor swaps in the real value on the wire. Sent anywhere else, the request is refused
+authorizes** carries the placeholder in the place the profile declares for it (the
+`Authorization` header by default; a custom header, query parameter, or path slot only when
+the profile's `auth_style` says so), the supervisor swaps in the real value on the wire. Sent anywhere else, the request is refused
 with `credential_endpoint_mismatch`. **Network access and credential access are separate
 grants.** Allowing a host in `network_policies` never lets a credential go there.
 
-The gateway ships **no profiles**. You import them. NVIDIA's repo has reviewable examples in
-[`providers/`](https://github.com/NVIDIA/OpenShell/tree/v0.1.4/providers) (GitHub, OpenAI,
+The gateway ships **no profiles**. You import them. The upstream repo has reviewable examples in
+[`providers/`](https://github.com/ai-openshell/openshell/tree/v0.1.12/providers) (GitHub, OpenAI,
 Anthropic, NVIDIA, OpenRouter, AWS, …).
 
 ## 1. Write and import a profile
@@ -57,7 +58,7 @@ environment) or `--from-existing`, so the secret never lands in your shell histo
 ## 3. Attach it and look from the inside
 
 ```shell
-openshell sandbox create --name cred --from openshell-training/tools:0.1.4 --provider echo --detach
+openshell sandbox create --name cred --from openshell-training/tools:0.1.12 --provider echo --detach
 openshell sandbox exec -n cred -- sh -c 'echo "$DEMO_API_TOKEN"'
 ```
 

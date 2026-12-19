@@ -32,7 +32,7 @@ and by the sandbox when it loads the revision. If the sandbox cannot load it, th
 ## 1. Create from a file and inspect
 
 ```shell
-openshell sandbox create --name life --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name life --from openshell-training/tools:0.1.12 \
   --policy labs/07-policy-lifecycle/policy.yaml --no-auto-providers --detach
 
 openshell policy get life --base          # header + YAML you own

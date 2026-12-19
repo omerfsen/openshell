@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 04 — Default-deny networking and binary-scoped rules"
 run_quiet 'openshell sandbox delete net'
-run 'openshell sandbox create --name net --from openshell-training/tools:0.1.4 --no-auto-providers --detach'
+run 'openshell sandbox create --name net --from openshell-training/tools:0.1.12 --no-auto-providers --detach'
 say "Everything is denied by default"
 run 'openshell sandbox exec -n net -- curl -sS --max-time 8 https://postman-echo.com/get'
 run "sleep 2; openshell logs net --since 5m --source sandbox | grep -E 'NET:|HTTP:' | tail -3"

@@ -1,0 +1,75 @@
+Script started on 2026-12-19 01:30:59+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/21-gateway-audit-trail/solution.sh" <not executed on terminal>]
+
+[36m# Lab 21 — The gateway's audit trail[0m
+[32m$ [0m[1mopenshell sandbox delete audit[0m
+
+[36m# Every change you make is already recorded, as shorthand in the gateway log[0m
+[32m$ [0m[1mjournalctl --user -u openshell-gateway --since -30min | grep -oE 'OCSF API:[A-Z]+ .*' | tail -4[0m
+OCSF API:UPDATE [INFO] user:openshell-client from 127.0.0.1:57768 [op:/openshell.v1.OpenShell/UpdateConfig workspace:default sandbox:obs setting:ocsf_json_enabled]
+OCSF API:OTHER [INFO] user:openshell-client from 127.0.0.1:47696 [op:/openshell.v1.OpenShell/ExecSandboxInteractive workspace:default sandbox:f4e018e1-b0c1-4e32-ac0c-6d035fb15d32 exec:59b65818-553d-41d8-a9b8-28be241883d3]
+OCSF API:DELETE [INFO] user:openshell-client from 127.0.0.1:44410 [op:/openshell.v1.OpenShell/DeleteSandbox workspace:default sandbox:f4e018e1-b0c1-4e32-ac0c-6d035fb15d32 reason:accepted]
+OCSF API:DELETE [INFO] user:openshell-client from 127.0.0.1:44440 [op:/openshell.v1.OpenShell/DeleteSandbox workspace:default sandbox:audit reason:no_op:already_absent]
+
+[36m# Turn on more detail with a gateway.d drop-in[0m
+[32m$ [0m[1mcat labs/21-gateway-audit-trail/gateway-audit.toml | grep -v '^#'[0m
+[openshell]
+version = 2
+
+[openshell.gateway.audit]
+capture_exec_command   = true
+capture_setting_values = true
+
+[openshell.gateway.ocsf_log]
+path      = "@HOME@/.local/state/openshell/gateway-ocsf.jsonl"
+rotation  = "daily"
+max_files = 7
+[32m$ [0m[1mmkdir -p ~/.config/openshell/gateway.d && sed "s#@HOME@#$HOME#" labs/21-gateway-audit-trail/gateway-audit.toml > ~/.config/openshell/gateway.d/60-audit.toml[0m
+[32m$ [0m[1mopenshell-gateway config preflight[0m
+config: merged /home/train/.config/openshell/gateway.d/60-audit.toml
+[32m$ [0m[1msystemctl --user restart openshell-gateway; for i in $(seq 30); do openshell status 2>/dev/null | grep -q Connected && break; sleep 1; done; openshell status | grep Status[0m
+Server Status
+  Status: Connected
+
+[36m# Make some changes[0m
+[32m$ [0m[1mopenshell sandbox create --name audit --from openshell-training/tools:0.1.12 --no-auto-providers --detach | tail -1[0m
+[0.1s] Starting sandbox Container created
+[32m$ [0m[1mopenshell sandbox exec -n audit --no-login-shell -- sh -c 'echo hello from audit; exit 3'[0m
+hello from audit
+^@[2m[exit 3][0m
+[32m$ [0m[1mopenshell settings set audit --key ocsf_json_enabled --value true[0m
+[32;1m✓[0m Set sandbox setting ocsf_json_enabled=true for audit (revision 1)
+[32m$ [0m[1mopenshell sandbox delete no-such-sandbox[0m
+[32;1m✓[0m Sandbox no-such-sandbox already deleted
+
+[36m# The shorthand: who, from where, which operation, on what[0m
+[32m$ [0m[1msleep 1; journalctl --user -u openshell-gateway --since -2min | grep -oE 'OCSF API:[A-Z]+ .*' | tail -5[0m
+OCSF API:DELETE [INFO] user:openshell-client from 127.0.0.1:44440 [op:/openshell.v1.OpenShell/DeleteSandbox workspace:default sandbox:audit reason:no_op:already_absent]
+OCSF API:CREATE [INFO] user:openshell-client from 127.0.0.1:53928 [op:/openshell.v1.OpenShell/CreateSandbox workspace:default sandbox:cc8be0d9-d324-4626-bed5-cd393e17f939]
+OCSF API:OTHER [INFO] user:openshell-client from 127.0.0.1:54042 [op:/openshell.v1.OpenShell/ExecSandboxInteractive workspace:default sandbox:cc8be0d9-d324-4626-bed5-cd393e17f939 exec:23e93cdb-af25-4f2e-97fd-cf6e457d5879]
+OCSF API:UPDATE [INFO] user:openshell-client from 127.0.0.1:37424 [op:/openshell.v1.OpenShell/UpdateConfig workspace:default sandbox:audit setting:ocsf_json_enabled]
+OCSF API:DELETE [INFO] user:openshell-client from 127.0.0.1:37444 [op:/openshell.v1.OpenShell/DeleteSandbox workspace:default sandbox:no-such-sandbox reason:no_op:already_absent]
+
+[36m# The JSON file has the details: the exec command and the setting value[0m
+[32m$ [0m[1mls -l ~/.local/state/openshell/gateway-ocsf.jsonl[0m
+-rw------- 1 train train 7108 Dec 19 01:31 /home/train/.local/state/openshell/gateway-ocsf.jsonl
+[32m$ [0m[1mjq -c 'select(.class_uid == 6003) | {activity: .activity_name, op: .api.operation, resources: [.resources[] | {type, name, data}], status_detail}' ~/.local/state/openshell/gateway-ocsf.jsonl | tail -4[0m
+{"activity":"Create","op":"CreateSandbox","resources":[{"type":"workspace","name":"default","data":null},{"type":"sandbox","name":"audit","data":null}],"status_detail":null}
+{"activity":"Other","op":"ExecSandboxInteractive","resources":[{"type":"workspace","name":"default","data":null},{"type":"sandbox","name":"audit","data":null},{"type":"exec","name":null,"data":{"command":["sh","-c","echo hello from audit; exit 3"]}}],"status_detail":null}
+{"activity":"Update","op":"UpdateConfig","resources":[{"type":"workspace","name":"default","data":null},{"type":"sandbox","name":"audit","data":null},{"type":"setting","name":"ocsf_json_enabled","data":{"value":true}}],"status_detail":null}
+{"activity":"Delete","op":"DeleteSandbox","resources":[{"type":"workspace","name":"default","data":null},{"type":"sandbox","name":"no-such-sandbox","data":null}],"status_detail":"no_op:already_absent"}
+
+[36m# The supervisor recorded the process itself, with its exit code[0m
+[32m$ [0m[1mopenshell logs audit --since 5m --source sandbox 2>/dev/null | grep -oE 'PROC:[A-Z]+ .*' | tail -3[0m
+PROC:LAUNCH [INFO] /usr/bin/bash(79)
+PROC:LAUNCH [INFO] /usr/bin/bash(89)
+PROC:TERMINATE [INFO] /usr/bin/bash(89) [exit:3]
+
+[36m# Clean up[0m
+[32m$ [0m[1mopenshell sandbox delete audit[0m
+[32;1m✓[0m Sandbox audit deletion accepted; cleanup is pending
+[32m$ [0m[1mrm ~/.config/openshell/gateway.d/60-audit.toml ~/.local/state/openshell/gateway-ocsf.jsonl && systemctl --user restart openshell-gateway[0m
+[32m$ [0m[1mfor i in $(seq 30); do openshell status 2>/dev/null | grep -q Connected && break; sleep 1; done; openshell status | grep Status[0m
+Server Status
+  Status: Connected
+
+Script done on 2026-12-19 01:32:36+00:00 [COMMAND_EXIT_CODE="0"]

@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 05 — L7 REST rules: allow reads, block writes"
 run_quiet 'openshell sandbox delete l7'
-run 'openshell sandbox create --name l7 --from openshell-training/tools:0.1.4 --no-auto-providers --detach'
+run 'openshell sandbox create --name l7 --from openshell-training/tools:0.1.12 --no-auto-providers --detach'
 
 say "Read-only, inspected access to postman-echo.com for curl only"
 run 'openshell policy update l7 --rule-name echo_api --binary /usr/bin/curl --add-endpoint postman-echo.com:443:read-only:rest:enforce --wait'

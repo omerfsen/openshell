@@ -1,45 +1,9 @@
-Script started on 2026-10-17 13:12:13+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/12-ports-and-services/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:19:18+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/12-ports-and-services/solution.sh" <not executed on terminal>]
 
 [36m# Lab 12 — Ports, forwarding, and exposed services[0m
 [32m$ [0m[1mopenshell sandbox delete web[0m
-[32m$ [0m[1mopenshell sandbox create --name web --from openshell-training/tools:0.1.4 --no-auto-providers --detach -- python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp[0m
-[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m  (0s)                                                                                                       [2K
-[36m⠁[0m  (0s)                                                                                                       [2K[36;1mCreated sandbox:[0m [1mweb[0m
-[36m⠁[0m  (0s)                                                                                                       [2K
-[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠙[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠚[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠲[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠲[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K[32m$ [0m[1msleep 2; openshell sandbox exec -n web -- sh -c 'echo "<h1>hello from a sandbox</h1>" > /tmp/index.html'[0m
+[32m$ [0m[1mopenshell sandbox create --name web --from openshell-training/tools:0.1.12 --no-auto-providers --detach -- python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp[0m
+                                                                                                              [36;1mCreated sandbox:[0m [1mweb[0m                                                                                                                                                                                                        [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32m$ [0m[1msleep 2; openshell sandbox exec -n web -- sh -c 'echo "<h1>hello from a sandbox</h1>" > /tmp/index.html'[0m
 ^@
 [36m# SSH port forward[0m
 [32m$ [0m[1mopenshell forward start 8000 web -d < /dev/null[0m
@@ -48,7 +12,7 @@ Script started on 2026-10-17 13:12:13+01:00 [COMMAND="stty cols 110 rows 32 2>/d
   Stop with: openshell forward stop 8000 web
 [32m$ [0m[1mopenshell forward list; curl -s http://127.0.0.1:8000/[0m
 WORKSPACE SANDBOX BIND      PORT     PID        STATUS
-default   web     127.0.0.1 8000     1234664    [32mrunning[0m
+default   web     127.0.0.1 8000     160680     [32mrunning[0m
 <h1>hello from a sandbox</h1>
 [32m$ [0m[1mopenshell forward stop 8000 web[0m
 [32;1m✓[0m Stopped forward of port 8000 for sandbox web
@@ -71,4 +35,4 @@ web      -        127.0.0.1:8000  strip                 http://default--web.open
 [32;1m✓[0m Deleted exposed sandbox [1mweb[0m
 [32;1m✓[0m Sandbox web deletion accepted; cleanup is pending
 
-Script done on 2026-10-17 13:13:11+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:20:13+00:00 [COMMAND_EXIT_CODE="0"]

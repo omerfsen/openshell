@@ -1,0 +1,75 @@
+Script started on 2026-12-19 01:18:05+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/22-persistent-workspaces/solution.sh" <not executed on terminal>]
+
+[36m# Lab 22 — Persistent workspaces and in-place image updates[0m
+[32m$ [0m[1mopenshell sandbox delete keep[0m
+
+[36m# Two versions of the same agent image[0m
+[32m$ [0m[1mdocker build -q --build-arg AGENT_VERSION=v1 -t openshell-training/lab22-agent:v1 labs/22-persistent-workspaces && docker build -q --build-arg AGENT_VERSION=v2 -t openshell-training/lab22-agent:v2 labs/22-persistent-workspaces[0m
+sha256:c6b04106c7008e490e3b8b6c80cabd81fb79051a06492196f67cc6dee093a7ec
+sha256:b2f61ecbb05c5e6a7c7661a254bb05e068bffcf583696eb14e1657f81c1183e6
+
+[36m# Turn on persistent workspaces and sandbox updates with a drop-in[0m
+[32m$ [0m[1mgrep -v '^#' labs/22-persistent-workspaces/gateway-updates.toml[0m
+[openshell]
+version = 2
+
+[openshell.gateway]
+enable_sandbox_updates = true
+
+[openshell.drivers.docker]
+persist_workspace = true
+[32m$ [0m[1mmkdir -p ~/.config/openshell/gateway.d && cp labs/22-persistent-workspaces/gateway-updates.toml ~/.config/openshell/gateway.d/70-updates.toml && openshell-gateway config preflight[0m
+config: merged /home/train/.config/openshell/gateway.d/70-updates.toml
+[32m$ [0m[1msystemctl --user restart openshell-gateway; for i in $(seq 30); do openshell status 2>/dev/null | grep -q Connected && break; sleep 1; done; openshell status | grep Status[0m
+Server Status
+  Status: Connected
+
+[36m# A sandbox on v1, with some work in /sandbox[0m
+[32m$ [0m[1mopenshell sandbox create --name keep --from openshell-training/lab22-agent:v1 --no-auto-providers --detach | tail -1[0m
+[0.1s] Starting sandbox Container created
+[32m$ [0m[1mopenshell sandbox exec -n keep --no-login-shell -- sh -c 'cat /usr/share/lab22/VERSION; echo "notes from v1" > /sandbox/notes.txt; pwd; ls /sandbox'[0m
+^@v1
+/sandbox
+notes.txt
+[32m$ [0m[1mdocker volume ls --format '{{.Name}}' | grep openshell-workspace[0m
+openshell-workspace-c4ffaeac06da3be67706abc0b12b10c9
+[32m$ [0m[1mopenshell sandbox get keep | grep -E '^  (Id|Phase):'[0m
+  Id: 2f3adbce-df3e-4803-a46f-672a90809026
+  Phase: Ready
+
+[36m# The SDK venv from Lab 15[0m
+[32m$ [0m[1mpython3 -m venv /tmp/lab22-venv && /tmp/lab22-venv/bin/pip install -q --disable-pip-version-check openshell==0.1.12[0m
+
+[36m# An update needs a stopped sandbox[0m
+[32m$ [0m[1m/tmp/lab22-venv/bin/python labs/22-persistent-workspaces/update_image.py keep openshell-training/lab22-agent:v2[0m
+sandbox keep id=2f3adbce-df3e-4803-a46f-672a90809026 image=openshell-training/lab22-agent:v1 resource_version=14
+refused: FAILED_PRECONDITION: sandbox must be Stopped before updating its configuration
+[2m[exit 1][0m
+[32m$ [0m[1mopenshell sandbox stop keep; for i in $(seq 40); do openshell sandbox get keep | grep -q "Phase: Stopped" && break; sleep 1; done[0m
+[32;1m✓[0m Stopped sandbox keep
+[32m$ [0m[1m/tmp/lab22-venv/bin/python labs/22-persistent-workspaces/update_image.py keep openshell-training/lab22-agent:v2[0m
+sandbox keep id=2f3adbce-df3e-4803-a46f-672a90809026 image=openshell-training/lab22-agent:v1 resource_version=18
+updated keep id=2f3adbce-df3e-4803-a46f-672a90809026 image=openshell-training/lab22-agent:v2
+[32m$ [0m[1mopenshell sandbox start keep; for i in $(seq 60); do openshell sandbox get keep | grep -q "Phase: Ready" && break; sleep 1; done[0m
+[32;1m✓[0m Started sandbox keep
+
+[36m# Same sandbox ID, new image, same /sandbox[0m
+[32m$ [0m[1mopenshell sandbox get keep | grep -E '^  (Id|Phase):'[0m
+  Id: 2f3adbce-df3e-4803-a46f-672a90809026
+  Phase: Ready
+[32m$ [0m[1mopenshell sandbox exec -n keep --no-login-shell -- sh -c 'cat /usr/share/lab22/VERSION; cat /sandbox/notes.txt'[0m
+v2
+notes from v1
+
+[36m# Clean up: deleting the sandbox removes its workspace volume[0m
+[32m$ [0m[1mopenshell sandbox delete keep[0m
+[32;1m✓[0m Sandbox keep deletion accepted; cleanup is pending
+[32m$ [0m[1msleep 2; docker volume ls --quiet --filter name=openshell-workspace | wc -l[0m
+0
+[32m$ [0m[1mrm ~/.config/openshell/gateway.d/70-updates.toml && systemctl --user restart openshell-gateway[0m
+[32m$ [0m[1mfor i in $(seq 30); do openshell status 2>/dev/null | grep -q Connected && break; sleep 1; done; openshell status | grep Status[0m
+Server Status
+  Status: Connected
+[32m$ [0m[1mdocker image rm openshell-training/lab22-agent:v1 openshell-training/lab22-agent:v2 >/dev/null; rm -rf /tmp/lab22-venv[0m
+
+Script done on 2026-12-19 01:20:20+00:00 [COMMAND_EXIT_CODE="0"]

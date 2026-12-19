@@ -86,12 +86,12 @@ Expected output ends with `Host is ready for OpenShell.` Every `[FAIL]` line nam
 
 ```text
 OpenShell host check
-  [ok]   OS: Ubuntu 24.04.4 LTS
+  [ok]   OS: Ubuntu 24.04.5 LTS
   [ok]   architecture: x86_64
-  [ok]   kernel: 6.8.0-147-generic (>= 6.2 for Landlock ABI 3)
+  [ok]   kernel: 6.8.0-149-generic (>= 6.2 for Landlock ABI 3)
   [ok]   Landlock LSM is enabled
   [ok]   cgroups v2
-  [ok]   Docker Engine 29.9.1 (>= 28.0)
+  [ok]   Docker Engine 29.9.3 (>= 28.0)
   ...
 Host is ready for OpenShell.
 ```

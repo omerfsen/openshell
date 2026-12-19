@@ -1,0 +1,19 @@
+# Lab 21: a gateway.d drop-in that records more in the gateway's audit trail.
+# The lab installs it with @HOME@ replaced by your home directory:
+#   sed "s#@HOME@#$HOME#" labs/21-gateway-audit-trail/gateway-audit.toml \
+#     > ~/.config/openshell/gateway.d/60-audit.toml
+[openshell]
+version = 2
+
+# Off by default. Exec arguments can carry secrets (an Authorization header
+# typed on a command line), so turn this on only where the log is protected.
+[openshell.gateway.audit]
+capture_exec_command   = true
+capture_setting_values = true
+
+# Write the gateway's own OCSF events, as JSON lines, to a file. The path must
+# be absolute; the service runs with a private /tmp, so keep it in your home.
+[openshell.gateway.ocsf_log]
+path      = "@HOME@/.local/state/openshell/gateway-ocsf.jsonl"
+rotation  = "daily"
+max_files = 7

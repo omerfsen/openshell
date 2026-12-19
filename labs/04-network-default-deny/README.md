@@ -37,7 +37,7 @@ Things to remember:
 ## 1. Everything is denied
 
 ```shell
-openshell sandbox create --name net --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name net --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell sandbox exec -n net -- curl -sS --max-time 8 https://postman-echo.com/get
 ```
 
@@ -53,10 +53,11 @@ openshell logs net --since 5m --source sandbox | grep -E 'NET:|HTTP:'
 
 ```text
 [...] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED postman-echo.com [reason:policy_dns_ineligible]
-[...] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(0) -> postman-echo.com:443 [reason:transparent_tcp_policy_denied]
+[...] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(90) -> postman-echo.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
 ```
 
-Every decision names the **binary**, the **destination**, and the **reason**. These are OCSF
+Every decision names the **binary** (with the real pid of the process), the **destination**,
+the policy that decided it (`policy:-` when no rule matched), and the **reason**. These are OCSF
 (Open Cybersecurity Schema Framework) events you can ship to a SIEM (Lab 14). Do not filter
 with `--level warn`: policy events are INFO records.
 
@@ -87,8 +88,8 @@ openshell sandbox exec -n net -- python3 -c \
 Same host, same sandbox, but `python3.12` is not in the rule, so it is denied. The log says so:
 
 ```text
-NET:OPEN [MED] DENIED /usr/bin/python3.12(0) -> postman-echo.com:443 [reason:transparent_tcp_policy_denied]
-NET:OPEN [INFO] ALLOWED /usr/bin/curl(0) -> postman-echo.com:443 [policy:echo_api engine:opa]
+NET:OPEN [INFO] ALLOWED /usr/bin/curl(97) -> postman-echo.com:443 [policy:echo_api engine:opa]
+NET:OPEN [MED] DENIED /usr/bin/python3.12(104) -> postman-echo.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
 ```
 
 This is the core idea of OpenShell: **network access is granted to a program, not to the

@@ -28,7 +28,7 @@ CLI shorthand for an endpoint: `host:port:access:protocol:enforcement`, for exam
 ## 1. Read-only access to an API
 
 ```shell
-openshell sandbox create --name l7 --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name l7 --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell policy update l7 --rule-name echo_api --binary /usr/bin/curl \
   --add-endpoint postman-echo.com:443:read-only:rest:enforce --wait
 
@@ -50,8 +50,13 @@ The machine-readable body is designed for agents: it says exactly what was missi
 agent can ask for it (Lab 10). The log line shows the L7 engine:
 
 ```text
-HTTP:POST [MED] DENIED POST http://postman-echo.com:443/post [policy:echo_api engine:l7] ...
+HTTP:POST [MED] DENIED POST https://postman-echo.com/post [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST ...]
 ```
+
+The body's `"policy": "echo_api"` is the policy that let the **connection** through. The log
+line names the policy that decided the **request**, and here no rule did (nothing allows a
+POST), so it says `policy:-`. A request blocked by a `deny_rules` entry, as in section 2,
+names that policy. Lab 20 uses this to trace a single request.
 
 ## 2. Allow one write, deny one path
 

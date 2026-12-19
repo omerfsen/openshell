@@ -81,7 +81,7 @@ because a runtime may turn it off. That is why the first counterexample says
 Export the **effective** policy (including provider rules) and prove it:
 
 ```shell
-openshell sandbox create --name prove --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name prove --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell policy update prove --rule-name echo_read --binary /usr/bin/curl \
   --add-endpoint postman-echo.com:443:read-only:rest:enforce --wait
 openshell sandbox get prove --policy-only > /tmp/live.yaml
@@ -110,7 +110,7 @@ FAIL  candidates/extra-binary.yaml  [exceeds_boundary] {"domain":"network",...}
 FAIL  candidates/graphql.yaml  [unsupported] candidate policy rule 'countries_graphql' uses protocol 'graphql'; ...
 ```
 
-[`github-actions-example.yml`](github-actions-example.yml) installs the standalone 0.1.4
+[`github-actions-example.yml`](github-actions-example.yml) installs the standalone 0.1.12
 prover from the GitHub release (checksum-verified) and runs the same gate on every pull
 request that touches `policies/`.
 

@@ -18,8 +18,8 @@ event in the **OCSF** (Open Cybersecurity Schema Framework) format. You see them
 Shorthand anatomy:
 
 ```text
-[1792233453.809] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(0) -> postman-echo.com:443 [reason:transparent_tcp_policy_denied]
- └ timestamp      └ source         └ class:activity └ severity └ decision └ binary(pid) -> destination   └ why
+[1797638221.557] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(100) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+ └ timestamp      └ source         └ class:activity └ severity └ decision └ binary(pid) -> destination └ who decided   └ why
 ```
 
 Policy events are **INFO** records regardless of severity, so never filter them away with
@@ -28,7 +28,7 @@ Policy events are **INFO** records regardless of severity, so never filter them 
 ## 1. Generate some activity
 
 ```shell
-openshell sandbox create --name obs --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name obs --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell policy update obs --rule-name echo_api --binary /usr/bin/curl \
   --add-endpoint postman-echo.com:443:read-only:rest:enforce --wait
 openshell sandbox exec -n obs -- curl -s -o /dev/null https://postman-echo.com/get              # allowed
@@ -39,20 +39,35 @@ openshell sandbox exec -n obs -- curl -s -o /dev/null --max-time 5 https://examp
 ## 2. Read the logs
 
 ```shell
-openshell logs obs --since 5m --source sandbox | grep -E 'NET:|HTTP:'
+openshell logs obs --since 5m --source sandbox | grep -E 'NET:|HTTP:|PROC:'
 openshell logs obs -n 20                      # last 20 lines from all sources
 openshell logs obs --tail                     # follow live (Ctrl-C to stop)
 openshell logs obs --since 5m --source gateway
 ```
 
 ```text
-NET:OPEN [INFO] ALLOWED /usr/bin/curl(0) -> postman-echo.com:443 [policy:echo_api engine:opa]
-HTTP:POST [MED] DENIED POST http://postman-echo.com:443/get [policy:echo_api engine:l7] [reason:L7_REQUEST deny POST postman-echo.com:443/get ...]
-NET:OPEN [MED] DENIED /usr/bin/curl(0) -> example.com:443 [reason:transparent_tcp_policy_denied]
+NET:LISTEN [INFO] 127.0.0.1:3128
+PROC:LAUNCH [INFO] /usr/bin/bash(79)
+NET:OPEN [INFO] 127.0.0.1:17670
+PROC:LAUNCH [INFO] /usr/bin/bash(89)
+NET:OPEN [INFO] ALLOWED /usr/bin/curl(92) -> postman-echo.com:443 [policy:echo_api engine:opa]
+HTTP:GET [INFO] ALLOWED GET https://postman-echo.com/get [policy:echo_api engine:l7] [http_event_kind:decision request_sequence:1]
+NET:OPEN [INFO] ALLOWED /usr/bin/curl(97) -> postman-echo.com:443 [policy:echo_api engine:opa]
+HTTP:POST [MED] DENIED POST https://postman-echo.com/get [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST postman-echo.com:443/get ...]
+NET:REFUSE [MED] DENIED example.com [reason:policy_dns_ineligible]
+NET:OPEN [MED] DENIED /usr/bin/curl(102) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+PROC:TERMINATE [INFO] /usr/bin/bash(89) [exit:7]
 ```
 
-`engine:opa` is the connection-level decision, and `engine:l7` is request inspection. A quick
-denial report:
+`engine:opa` is the connection-level decision, and `engine:l7` is request inspection.
+`policy:` names the policy that **decided** the event. The POST was let through at the
+connection level by `echo_api`, but no rule allowed or denied the request itself, so its
+decision shows `policy:-`. A request that a `deny_rules` entry blocks names that policy.
+Since 0.1.12, the supervisor also writes `PROC:LAUNCH` and `PROC:TERMINATE` (with the exit
+code) for each `exec`, SSH session and the sandbox entrypoint. Here `bash(79)` is the
+entrypoint and `bash(89)` the `exec` that ran the three curls; it ended with the last curl's
+exit code, 7, because example.com was refused. The pid in `curl(92)` is the real process (it
+was `0` before 0.1.10). A quick denial report:
 
 ```shell
 openshell logs obs --since 1h --source sandbox | grep DENIED | grep -oE '(NET|HTTP):[A-Z]+ .*' | sort | uniq -c

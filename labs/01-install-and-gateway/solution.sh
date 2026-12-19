@@ -3,7 +3,7 @@
 source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 01 — Install OpenShell and meet the gateway"
-say "Installed with: curl -LsSf https://raw.githubusercontent.com/NVIDIA/OpenShell/v0.1.4/install.sh | OPENSHELL_VERSION=v0.1.4 sh"
+say "Installed with: curl -LsSf https://raw.githubusercontent.com/ai-openshell/openshell/v0.1.12/install.sh | OPENSHELL_VERSION=v0.1.12 sh"
 run 'openshell --version; openshell-gateway --version; openshell-prover --version'
 run 'openshell status'
 run 'openshell gateway list'

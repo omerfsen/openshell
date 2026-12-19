@@ -8,7 +8,7 @@ run 'cat labs/17-run-an-agent/openrouter-training.yaml'
 run 'openshell profile import -f labs/17-run-an-agent/openrouter-training.yaml'
 say "Use --from-existing with your real OPENROUTER_API_KEY; this replay uses a fake key"
 run 'openshell provider create --name openrouter --type openrouter-training --credential OPENROUTER_API_KEY=sk-or-fake-training-key'
-run 'openshell sandbox create --name agent-check --from openshell-training/tools:0.1.4 --provider openrouter --detach'
+run 'openshell sandbox create --name agent-check --from openshell-training/tools:0.1.12 --provider openrouter --detach'
 run "openshell sandbox exec -n agent-check -- sh -c 'echo \"\$OPENROUTER_API_KEY\"'"
 run "openshell sandbox exec -n agent-check -- sh -c 'curl -s -H \"Authorization: Bearer \$OPENROUTER_API_KEY\" https://openrouter.ai/api/v1/key'; echo"
 say "The agent image runs as UID 1000 inside the boundary"

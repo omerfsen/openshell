@@ -8,7 +8,7 @@ run 'cat labs/08-providers-and-credentials/echo-api.yaml'
 run 'openshell profile lint -f labs/08-providers-and-credentials/echo-api.yaml && openshell profile import -f labs/08-providers-and-credentials/echo-api.yaml'
 run 'openshell provider create --name echo --type echo-api --credential DEMO_API_TOKEN=training-secret-1234'
 run 'openshell provider list'
-run 'openshell sandbox create --name cred --from openshell-training/tools:0.1.4 --provider echo --detach'
+run 'openshell sandbox create --name cred --from openshell-training/tools:0.1.12 --provider echo --detach'
 say "Inside the sandbox: only a placeholder"
 run "openshell sandbox exec -n cred -- sh -c 'echo \"\$DEMO_API_TOKEN\"'"
 say "At the bound endpoint the real secret appears on the wire"

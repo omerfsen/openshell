@@ -1,0 +1,25 @@
+# Lab 20: read-only postman-echo.com for curl, with one explicit deny rule, so
+# the logs show both kinds of request decision: a rule that decided it
+# (policy:echo_api) and no rule at all (policy:-).
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only: [/bin, /usr, /lib, /proc, /dev/urandom, /etc, /var/log]
+  read_write: [/tmp, /dev/null]
+
+landlock:
+  compatibility: best_effort
+
+network_policies:
+  echo_api:
+    endpoints:
+      - host: postman-echo.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+        deny_rules:
+          - { method: GET, path: /headers }
+    binaries:
+      - path: /usr/bin/curl

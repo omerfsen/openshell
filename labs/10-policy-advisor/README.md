@@ -33,7 +33,7 @@ a flagged destination (private IPs, wildcards, ports > 49152, database ports), m
 ## 1. Mechanistic drafts from denials
 
 ```shell
-openshell sandbox create --name adv --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name adv --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell sandbox exec -n adv -- curl -sS --max-time 8 https://postman-echo.com/get   # denied
 sleep 15   # drafts are batched; give it 10-20 seconds
 openshell rule get adv --status pending
@@ -49,9 +49,14 @@ Network Rules:  (version 1, 1 chunk)
   Confidence: 65%
   Rationale: Allow curl to connect to postman-echo.com:443 (HTTPS).
   Prover: prover: no new findings
-  Endpoints: postman-echo.com:443 [L7 rest, access=read-only]
+  Candidate: c4572f2d0f53
+  Endpoints: postman-echo.com:443 [L4, no HTTP method/path filter]
   Binaries: /usr/bin/curl
 ```
+
+A draft from a blocked connection can only be a layer-4 rule: the connection never got far
+enough for OpenShell to see a method or path. `Candidate` is the hash the policy will have if
+you approve it. Section 2 shows how to get a narrower, layer-7 rule.
 
 Approve it and retry. The blocked request stays blocked, so the program must try again:
 
@@ -113,7 +118,7 @@ After approval the response says `policy_reloaded: true` and it retries.
 ## 3. Automatic approval
 
 ```shell
-openshell sandbox create --name auto --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name auto --from openshell-training/tools:0.1.12 \
   --no-auto-providers --approval-mode auto --detach
 openshell sandbox exec -n auto -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 5 https://example.com   # 000
 sleep 10

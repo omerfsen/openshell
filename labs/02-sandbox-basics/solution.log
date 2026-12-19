@@ -1,47 +1,14 @@
-Script started on 2026-10-17 13:20:03+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/02-sandbox-basics/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:04:37+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/02-sandbox-basics/solution.sh" <not executed on terminal>]
 
 [36m# Lab 02 — Sandbox basics[0m
 [32m$ [0m[1mopenshell sandbox delete basics once[0m
 [32m$ [0m[1mopenshell sandbox create --name basics --no-auto-providers --detach[0m
-[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m  (0s)                                                                                                       [2K
+[36m⠁[0m  (0s)                                                                                                       [2K
 [36m⠁[0m  (0s)                                                                                                       [2K[36;1mCreated sandbox:[0m [1mbasics[0m
 [36m⠁[0m  (0s)                                                                                                       [2K
-[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mnvcr.io/nvidia/base/ubuntu:24.04[0m (0s)                                                      [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mnvcr.io/nvidia/base/ubuntu:24.04[0m (0s)                                                      [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mnvcr.io/nvidia/base/ubuntu:24.04[0m (0s)                                                      [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠙[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠚[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠲[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠲[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K[32m$ [0m[1mopenshell sandbox list[0m
+[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32m$ [0m[1mopenshell sandbox list[0m
 [1mNAME  [0m  [1mCREATED            [0m  [1mPHASE[0m
-basics  2026-10-17 12:20:08  [32mReady[0m
+basics  2026-12-19 00:04:41  [32mReady[0m
 
 [36m# One-shot commands; the exit code comes back[0m
 [32m$ [0m[1mopenshell sandbox exec -n basics -- id[0m
@@ -63,19 +30,20 @@ merhaba
 [32m$ [0m[1mopenshell sandbox get basics | sed -n '1,/^Policy:/p'[0m
 Sandbox:
 
-  Id: db7d7b8f-b099-4ef5-ba92-f237c4ba06a4
+  Id: c7d42910-85f7-49f3-9f6c-01e53d385852
   Name: basics
   Phase: Ready
-  Resource version: 15
+  Resource version: 14
   Restart policy: never
-  Main process instance: a987853f-33a7-4844-bf7e-b7bcdb75261a
+  Main process instance: c5f11e90-a834-406d-9e0e-ca26fb898fcd
   Last exit code: -
   Restart count: 0
   Next restart: -
   Annotations: 
     internal.openshell.ai/auth-epoch: 1
-    internal.openshell.ai/gateway-token-id: 3477f9db-3b5f-4412-ad83-656a3a030b96
-    internal.openshell.ai/runtime-generation: a6c27696-7e35-4daf-9335-8fb77066fb3c
+    internal.openshell.ai/gateway-token-id: c003c364-c0c6-4f7d-b6cd-af1d3943f958
+    internal.openshell.ai/isolation-backend: openshell-sandbox
+    internal.openshell.ai/runtime-generation: 8208cdbf-6836-47f0-aa08-1926703b8812
   Conditions:
     - Ready: True (DependenciesReady) - Supervisor session connected
     - ConfigurationReady: True (ConfigurationAccepted)
@@ -88,14 +56,14 @@ Policy:
 [32m$ [0m[1mopenshell sandbox stop basics && openshell sandbox list[0m
 [32;1m✓[0m Stopped sandbox basics
 [1mNAME  [0m  [1mCREATED            [0m  [1mPHASE[0m
-basics  2026-10-17 12:20:08  Stopped
+basics  2026-12-19 00:04:41  Stopped
 [32m$ [0m[1mopenshell sandbox start basics && openshell sandbox exec -n basics -- sh -c "ls ~"[0m
 [32;1m✓[0m Started sandbox basics
 hello
 
 [36m# Throwaway sandbox[0m
 [32m$ [0m[1mopenshell sandbox create --name once --no-auto-providers --no-keep --no-tty -- sh -c 'echo hello from $(hostname) as $(id -un)'[0m
-                                                                                                              [36;1mCreated sandbox:[0m [1monce[0m                                                                                                                                                                                                       [36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+                                                                                                              [36;1mCreated sandbox:[0m [1monce[0m                                                                                                                                                                                                       [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
@@ -107,9 +75,9 @@ hello
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
@@ -119,18 +87,12 @@ hello
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2Khello from f046235707b9 as ubuntu
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2Khello from c84ef5041afd as ubuntu
 [32;1m✓[0m Deleted sandbox once
 
 [36m# Clean up[0m
 [32m$ [0m[1mopenshell sandbox delete basics[0m
-[32;1m✓[0m Sandbox basics deletion accepted; cleanup is pending
+[32;1m✓[0m Deleted sandbox basics
 
-Script done on 2026-10-17 13:21:24+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:05:53+00:00 [COMMAND_EXIT_CODE="0"]
