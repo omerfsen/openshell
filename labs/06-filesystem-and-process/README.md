@@ -32,7 +32,7 @@ if they are missing. It never widens a path you listed.
 (`hard_requirement`), and pins UID/GID 1000. It has no network rules.
 
 ```shell
-openshell sandbox create --name fs --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name fs --from openshell-training/tools:0.1.12 \
   --policy labs/06-filesystem-and-process/policy.yaml --no-auto-providers --detach
 ```
 
@@ -93,7 +93,7 @@ To change any of these, recreate:
 
 ```shell
 openshell sandbox delete fs
-openshell sandbox create --name fs --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name fs --from openshell-training/tools:0.1.12 \
   --policy /tmp/fs-add.yaml --no-auto-providers --detach
 openshell sandbox exec -n fs -- ls /opt && echo "/opt is visible now"
 ```

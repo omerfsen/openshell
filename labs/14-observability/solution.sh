@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 14 — Observability"
 run_quiet 'openshell sandbox delete obs'
-run 'openshell sandbox create --name obs --from openshell-training/tools:0.1.4 --no-auto-providers --detach'
+run 'openshell sandbox create --name obs --from openshell-training/tools:0.1.12 --no-auto-providers --detach'
 run 'openshell policy update obs --rule-name echo_api --binary /usr/bin/curl --add-endpoint postman-echo.com:443:read-only:rest:enforce --wait'
 run "openshell sandbox exec -n obs -- sh -c 'curl -s -o /dev/null https://postman-echo.com/get; curl -s -o /dev/null -X POST https://postman-echo.com/get; curl -s -o /dev/null --max-time 5 https://example.com'"
 say "Shorthand OCSF events"

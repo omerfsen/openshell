@@ -32,7 +32,7 @@ mkdir -p labs/09-files-and-ssh/sample-project/build
 echo junk > labs/09-files-and-ssh/sample-project/build/artifact.bin
 echo junk > labs/09-files-and-ssh/sample-project/debug.log
 
-openshell sandbox create --name files --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name files --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell sandbox upload files labs/09-files-and-ssh/sample-project
 openshell sandbox exec -n files -- find sample-project -type f
 ```
@@ -77,13 +77,19 @@ ssh openshell-files.default 'uname -a'
 The generated block uses `ProxyCommand openshell ssh-proxy ...`, so plain `ssh`, `scp`,
 `rsync`, and Ansible all work against the sandbox without exposing a port.
 
+Since 0.1.11 the block also verifies the sandbox's host key: `StrictHostKeyChecking yes`,
+with a known-hosts file the CLI keeps per sandbox under
+`~/.config/openshell/known_hosts/<gateway>/`. Earlier releases turned checking off. The CLI
+and the TUI verify it too, and refuse a connection they cannot verify. Regenerate SSH config
+blocks you saved from an older release.
+
 `connect` reattaches automatically if your laptop sleeps or the network drops: it retries for
 up to 60 seconds and replays up to 1 MiB of recent output.
 
 ## 4. Editors
 
 ```shell
-openshell sandbox create --name editor --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name editor --from openshell-training/tools:0.1.12 \
   --no-auto-providers --editor vscode
 openshell sandbox connect files --editor cursor
 ```

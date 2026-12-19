@@ -64,10 +64,10 @@ delete_sandbox() {
   done
 }
 
-# Policy events (NET:/HTTP: OCSF lines) from the sandbox log.
+# Policy and process events (NET:/HTTP:/PROC: OCSF lines) from the sandbox log.
 policy_events() {
   openshell logs "$1" --since "${2:-5m}" --source sandbox 2>/dev/null |
-    grep -E '(NET|HTTP):[A-Z]+ '
+    grep -E '(NET|HTTP|PROC):[A-Z]+ '
 }
 
 # SSH-backed commands (upload, download, connect) run the host's OpenSSH
@@ -88,4 +88,16 @@ log_has() {
 
 _log_matches() {
   policy_events "$1" | grep -qE "$2"
+}
+
+# Restart the local gateway user service and wait until the CLI is connected
+# again. Labs that change gateway.d drop-in configs use this.
+restart_gateway() {
+  systemctl --user restart openshell-gateway
+  local i
+  for ((i = 0; i < 40; i++)); do
+    openshell status 2>/dev/null | grep -q 'Status: Connected' && return 0
+    sleep 1
+  done
+  return 1
 }

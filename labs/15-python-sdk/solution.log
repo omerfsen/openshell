@@ -1,12 +1,15 @@
-Script started on 2026-10-17 13:15:59+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/15-python-sdk/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 01:04:36+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/15-python-sdk/solution.sh" <not executed on terminal>]
 
 [36m# Lab 15 — The Python SDK[0m
 [32m$ [0m[1mopenshell sandbox template delete training-tools[0m
-[32m$ [0m[1mpython3 -m venv /tmp/lab15-venv && /tmp/lab15-venv/bin/pip install -q openshell==0.1.4 && /tmp/lab15-venv/bin/pip show openshell | head -2[0m
+[32m$ [0m[1mpython3 -m venv /tmp/lab15-venv && /tmp/lab15-venv/bin/pip install -q openshell==0.1.12 && /tmp/lab15-venv/bin/pip show openshell | head -2[0m
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m26.2.2[0m[39;49m -> [0m[32;49m26.3.1[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49m/tmp/lab15-venv/bin/python3.15 -m pip install --upgrade pip[0m
 Name: openshell
-Version: 0.1.4
+Version: 0.1.12
 ERROR: Pipe to stdout was broken
-[32m$ [0m[1mopenshell sandbox template create training-tools --image openshell-training/tools:0.1.4[0m
+[32m$ [0m[1mopenshell sandbox template create training-tools --image openshell-training/tools:0.1.12[0m
 [32;1m✓[0m Created sandbox template [1mtraining-tools[0m
 [32m$ [0m[1mcat labs/15-python-sdk/sdk_demo.py[0m
 """Drive OpenShell from Python: create a sandbox from a template, run a
@@ -50,7 +53,7 @@ with SandboxClient.from_active_cluster() as client:
         )
         print("sandbox deleted")
 [32m$ [0m[1m/tmp/lab15-venv/bin/python labs/15-python-sdk/sdk_demo.py training-tools sdk-demo[0m
-gateway version: 0.1.4
+gateway version: 0.1.12
 sandbox ready: sdk-demo
 ubuntu
 PRETTY_NAME="Ubuntu 24.04.5 LTS"
@@ -59,4 +62,4 @@ sandbox deleted
 [32m$ [0m[1mopenshell sandbox template delete training-tools[0m
 [32;1m✓[0m Deleted sandbox template training-tools
 
-Script done on 2026-10-17 13:16:39+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 01:05:11+00:00 [COMMAND_EXIT_CODE="0"]

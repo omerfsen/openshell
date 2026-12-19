@@ -33,7 +33,7 @@ for `curl` (and `nc` for TCP), against public test services:
 ## 1. Apply the policy
 
 ```shell
-openshell sandbox create --name proto --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+openshell sandbox create --name proto --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell policy set proto --policy labs/16-protocol-rules/policy.yaml --wait
 ```
 

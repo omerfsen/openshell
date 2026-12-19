@@ -27,7 +27,7 @@ labels, and change runtime behavior with settings.
 
 ```shell
 openshell sandbox template create training-tools \
-  --image openshell-training/tools:0.1.4 \
+  --image openshell-training/tools:0.1.12 \
   --cpu 1 --memory 1Gi \
   --env COURSE=openshell-training \
   --label course=openshell-training

@@ -1,4 +1,4 @@
-Script started on 2026-10-17 13:11:21+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/11-policy-prover/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:18:28+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/11-policy-prover/solution.sh" <not executed on terminal>]
 
 [36m# Lab 11 — The policy prover[0m
 [32m$ [0m[1mcd labs/11-policy-prover && cat boundary-fs.yaml candidates/fs-write-tmp.yaml[0m
@@ -80,4 +80,4 @@ FAIL  candidates/extra-binary.yaml  [exceeds_boundary] {"domain":"network","bina
 FAIL  candidates/graphql.yaml  [unsupported] candidate policy rule 'countries_graphql' uses protocol 'graphql'; only L4 TCP and REST are modeled
 [2m[exit 1][0m
 
-Script done on 2026-10-17 13:12:13+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:19:18+00:00 [COMMAND_EXIT_CODE="0"]

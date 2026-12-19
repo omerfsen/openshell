@@ -8,8 +8,11 @@ the same gateway registration the CLI uses.
 ## Concepts
 
 OpenShell's API is gRPC. SDKs wrap it for **Python** (`openshell` on PyPI), **TypeScript**
-(`@nvidia/openshell-sdk`), **Go** (`github.com/NVIDIA/OpenShell/sdk/go`), and **Rust**
-(`openshell-sdk`). Use the SDK version that matches your gateway: **0.1.4** here.
+(`@ai-openshell/sdk`), **Go** (`github.com/ai-openshell/sdk-go`), and **Rust**
+(`openshell-sdk`). Use the SDK version that matches your gateway: **0.1.12** here. Since 0.1.8
+the Python, Go, and TypeScript SDKs live in their own repositories under
+[ai-openshell](https://github.com/ai-openshell); the old `@nvidia/openshell-sdk` and
+`github.com/NVIDIA/OpenShell/sdk/go` names are deprecated.
 
 `SandboxClient.from_active_cluster()` reads the gateway the CLI selected (endpoint, mTLS
 files, OIDC tokens), so a script needs no extra configuration on a machine where the CLI
@@ -22,7 +25,7 @@ experiments, a platform service that creates one sandbox per user request.
 
 ```shell
 python3 -m venv ~/.venvs/openshell
-~/.venvs/openshell/bin/pip install openshell==0.1.4
+~/.venvs/openshell/bin/pip install openshell==0.1.12
 ```
 
 (The package needs Python 3.11+. Ubuntu 24.04's `python3` is 3.12. `sudo apt install
@@ -31,7 +34,7 @@ python3-venv` if `venv` is missing.)
 ## 2. Create a template for the script to use
 
 ```shell
-openshell sandbox template create training-tools --image openshell-training/tools:0.1.4
+openshell sandbox template create training-tools --image openshell-training/tools:0.1.12
 ```
 
 ## 3. Run the demo
@@ -45,7 +48,7 @@ sandbox, even if the command fails:
 ```
 
 ```text
-gateway version: 0.1.4
+gateway version: 0.1.12
 sandbox ready: sdk-demo
 ubuntu
 PRETTY_NAME="Ubuntu 24.04.5 LTS"

@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 10 — The policy advisor"
 run_quiet 'openshell sandbox delete adv auto'
-run 'openshell sandbox create --name adv --from openshell-training/tools:0.1.4 --no-auto-providers --detach'
+run 'openshell sandbox create --name adv --from openshell-training/tools:0.1.12 --no-auto-providers --detach'
 say "A denied connection becomes a draft proposal"
 run 'openshell sandbox exec -n adv -- curl -sS --max-time 8 https://postman-echo.com/get'
 run 'timeout 60 bash -c "until openshell rule get adv --status pending | grep -q Chunk:; do sleep 2; done"; openshell rule get adv --status pending'
@@ -18,7 +18,7 @@ run "openshell sandbox exec -n adv -- curl -s -X POST -H 'Content-Type: applicat
 run 'openshell rule get adv --status pending'
 run "CHUNK=\$(openshell rule get adv --status pending | awk '/Chunk:/ {print \$2; exit}'); openshell rule reject adv --chunk-id \$CHUNK --reason 'Not needed for this task.' && openshell sandbox exec -n adv -- curl -s http://policy.local/v1/proposals/\$CHUNK | jq '{status, rejection_reason}'"
 say "Automatic approval for low-risk drafts"
-run 'openshell sandbox create --name auto --from openshell-training/tools:0.1.4 --no-auto-providers --approval-mode auto --detach'
+run 'openshell sandbox create --name auto --from openshell-training/tools:0.1.12 --no-auto-providers --approval-mode auto --detach'
 run "openshell sandbox exec -n auto -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 5 https://example.com"
 run "sleep 10; openshell sandbox exec -n auto -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 5 https://example.com"
 run "openshell rule get auto | grep -E 'Rule:|Status:'"

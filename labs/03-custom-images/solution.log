@@ -1,4 +1,4 @@
-Script started on 2026-10-17 12:57:57+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/03-custom-images/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:05:53+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/03-custom-images/solution.sh" <not executed on terminal>]
 
 [36m# Lab 03 — Bring your own image[0m
 [32m$ [0m[1mopenshell sandbox delete tools baked rooty[0m
@@ -16,26 +16,27 @@ RUN apt-get update \
 # ubuntu:24.04 already ships a non-root "ubuntu" user with UID 1000.
 USER ubuntu
 WORKDIR /home/ubuntu
-[32m$ [0m[1mdocker build -q -t openshell-training/tools:0.1.4 images/tools[0m
-sha256:6d5ca486acac426747dcc75c17f22d832a43fb66c2b83014be921959b61fae37
-[32m$ [0m[1mopenshell sandbox create --name tools --from openshell-training/tools:0.1.4 --no-auto-providers --detach[0m
-                                                                                                              [36m⠁[0m  (0s)                                                                                                       [2K[36;1mCreated sandbox:[0m [1mtools[0m
+[32m$ [0m[1mdocker build -q -t openshell-training/tools:0.1.12 images/tools[0m
+sha256:41a0586c08b6fcde01d5a047c65289c33ef789ab0f0b2dc53b166e862272f8bd
+[32m$ [0m[1mopenshell sandbox create --name tools --from openshell-training/tools:0.1.12 --no-auto-providers --detach[0m
+[36m⠁[0m  (0s)                                                                                                       [2K
+[36m⠁[0m  (0s)                                                                                                       [2K[36;1mCreated sandbox:[0m [1mtools[0m
 [36m⠁[0m  (0s)                                                                                                       [2K
 [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
@@ -45,13 +46,7 @@ sha256:6d5ca486acac426747dcc75c17f22d832a43fb66c2b83014be921959b61fae37
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K[32m$ [0m[1mopenshell sandbox exec -n tools -- sh -c 'id; command -v curl python3 git'[0m
 ^@uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev)
 /usr/bin/curl
@@ -61,12 +56,9 @@ sha256:6d5ca486acac426747dcc75c17f22d832a43fb66c2b83014be921959b61fae37
 
 [36m# Images that run as root are rejected[0m
 [32m$ [0m[1mprintf 'FROM ubuntu:24.04\nUSER root\n' | docker build -q -t openshell-training/rootimg:test -[0m
-sha256:652067012484d756a05dd37044577e587c94662c96dbe5b18c06ce5d5a2a1547
+sha256:6baf20cf7fd869107803b28efd3c8feb3d29c6eaebb8a8ce509331f9f66b0bb0
 [32m$ [0m[1mopenshell sandbox create --name rooty --from openshell-training/rootimg:test --no-auto-providers --detach[0m
-[36m⠁[0m  (0s)                                                                                                       [2K
-[36m⠁[0m  (0s)                                                                                                       [2K[36;1mCreated sandbox:[0m [1mrooty[0m
-[36m⠁[0m  (0s)                                                                                                       [2K
-[36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+                                                                                                              [36;1mCreated sandbox:[0m [1mrooty[0m                                                                                                                                                                                                      [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
@@ -113,24 +105,24 @@ network_policies:
               path: /get
     binaries:
       - path: /usr/bin/curl
-[32m$ [0m[1mdocker build -q -t openshell-training/baked-policy:0.1.4 images/baked-policy[0m
-sha256:56fd673a5505e238e2546731701a954018aaae18bbff29d581bbbdcf09d3feae
-[32m$ [0m[1mopenshell sandbox create --name baked --from openshell-training/baked-policy:0.1.4 --no-auto-providers --detach[0m
-                                                                                                              [36;1mCreated sandbox:[0m [1mbaked[0m                                                                                                                                                                                                      [36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[32m$ [0m[1mdocker build -q -t openshell-training/baked-policy:0.1.12 images/baked-policy[0m
+sha256:6ac700e82cb598d6a89f4410ee18e9164b8a8b8d9264afb3d0e399fa25d461d6
+[32m$ [0m[1mopenshell sandbox create --name baked --from openshell-training/baked-policy:0.1.12 --no-auto-providers --detach[0m
+                                                                                                              [36;1mCreated sandbox:[0m [1mbaked[0m                                                                                                                                                                                                      [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.4[0m (0s)                                                 [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.12[0m (0s)                                                [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.4[0m (0s)                                                 [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.12[0m (0s)                                                [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.4[0m (0s)                                                 [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/baked-policy:0.1.12[0m (0s)                                                [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
@@ -140,13 +132,7 @@ sha256:56fd673a5505e238e2546731701a954018aaae18bbff29d581bbbdcf09d3feae
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K[32m$ [0m[1mopenshell sandbox exec -n baked -- curl -s https://postman-echo.com/get | jq -c '{url}'[0m
 [1;39m{[0m[1;34m"url"[0m[1;39m:[0m[0;32m"https://postman-echo.com/get"[0m[1;39m}[0m
 [32m$ [0m[1mopenshell sandbox exec -n baked -- curl -s -o /dev/null -w '/headers -> %{http_code}\n' https://postman-echo.com/headers[0m
@@ -154,7 +140,7 @@ sha256:56fd673a5505e238e2546731701a954018aaae18bbff29d581bbbdcf09d3feae
 
 [36m# Clean up[0m
 [32m$ [0m[1mopenshell sandbox delete tools baked[0m
-[32;1m✓[0m Sandbox tools deletion accepted; cleanup is pending
+[32;1m✓[0m Deleted sandbox tools
 [32;1m✓[0m Sandbox baked deletion accepted; cleanup is pending
 
-Script done on 2026-10-17 12:59:23+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:07:12+00:00 [COMMAND_EXIT_CODE="0"]

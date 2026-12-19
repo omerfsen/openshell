@@ -12,6 +12,6 @@ compute_driver = "docker"
 [openshell.drivers.docker]
 socket_path        = "/var/run/docker.sock"
 # Sandboxes created without --from use the training tools image.
-default_image      = "openshell-training/tools:0.1.4"
+default_image      = "openshell-training/tools:0.1.12"
 image_pull_policy  = "if_not_present"
 sandbox_pids_limit = 1024

@@ -15,8 +15,8 @@ below is a free model, so no credits are required.
 | Default-deny + advisor | 04, 10 | Every other host the agent tries becomes a pending proposal you review |
 | Logs | 14 | Audit what the agent did |
 
-The profile is adapted from NVIDIA's
-[`providers/openrouter.yaml`](https://github.com/NVIDIA/OpenShell/blob/v0.1.4/providers/openrouter.yaml).
+The profile is adapted from upstream's
+[`providers/openrouter.yaml`](https://github.com/ai-openshell/openshell/blob/v0.1.12/providers/openrouter.yaml).
 Read the header of any upstream profile before you import it: it names the binaries and image
 layout it assumes.
 
@@ -36,7 +36,7 @@ command history or process list. From now on it lives only in the gateway's cred
 ## 2. Prove the credential path with curl (no agent yet)
 
 ```shell
-openshell sandbox create --name agent-check --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name agent-check --from openshell-training/tools:0.1.12 \
   --provider openrouter --detach
 openshell sandbox exec -n agent-check -- sh -c 'echo "$OPENROUTER_API_KEY"'      # a placeholder
 openshell sandbox exec -n agent-check -- sh -c \
@@ -104,13 +104,13 @@ The sandbox then gets `/AGENTS.md` and a skill that tell the agent how to use
 
 ## 6. Other agents
 
-The same pattern works for any agent you can put in an image. NVIDIA ships profiles for
+The same pattern works for any agent you can put in an image. Upstream ships profiles for
 `claude-code`, `codex`, `copilot`, `cursor`, `anthropic`, `openai`, `nvidia`, and more in
-[`providers/`](https://github.com/NVIDIA/OpenShell/tree/v0.1.4/providers). For example,
+[`providers/`](https://github.com/ai-openshell/openshell/tree/v0.1.12/providers). For example,
 Claude Code with an Anthropic key:
 
 ```shell
-openshell profile import --url https://raw.githubusercontent.com/NVIDIA/OpenShell/v0.1.4/providers/claude-code.yaml
+openshell profile import --url https://raw.githubusercontent.com/ai-openshell/openshell/v0.1.12/providers/claude-code.yaml
 openshell provider create --name claude --type claude-code --from-existing   # reads ANTHROPIC_API_KEY
 openshell sandbox create --name claude --from <your-image-with-claude> --provider claude -- claude
 ```

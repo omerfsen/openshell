@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 12 — Ports, forwarding, and exposed services"
 run_quiet 'openshell sandbox delete web'
-run 'openshell sandbox create --name web --from openshell-training/tools:0.1.4 --no-auto-providers --detach -- python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp'
+run 'openshell sandbox create --name web --from openshell-training/tools:0.1.12 --no-auto-providers --detach -- python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp'
 run "sleep 2; openshell sandbox exec -n web -- sh -c 'echo \"<h1>hello from a sandbox</h1>\" > /tmp/index.html'"
 say "SSH port forward"
 run 'openshell forward start 8000 web -d < /dev/null'

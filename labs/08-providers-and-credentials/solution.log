@@ -1,4 +1,4 @@
-Script started on 2026-10-17 13:06:29+01:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/08-providers-and-credentials/solution.sh" <not executed on terminal>]
+Script started on 2026-12-19 00:13:48+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/08-providers-and-credentials/solution.sh" <not executed on terminal>]
 
 [36m# Lab 08 — Providers: credentials the agent never sees[0m
 [32m$ [0m[1mopenshell sandbox delete cred; openshell provider delete echo; openshell profile delete echo-api[0m
@@ -36,22 +36,22 @@ Imported 1 provider profile.
 [32m$ [0m[1mopenshell provider list[0m
 [1mNAME[0m  [1mTYPE    [0m  [1mCREDENTIAL_KEYS [0m  [1mCONFIG_KEYS[0m
 echo  echo-api  1                 0
-[32m$ [0m[1mopenshell sandbox create --name cred --from openshell-training/tools:0.1.4 --provider echo --detach[0m
+[32m$ [0m[1mopenshell sandbox create --name cred --from openshell-training/tools:0.1.12 --provider echo --detach[0m
                                                                                                               [36;1mCreated sandbox:[0m [1mcred[0m                                                                                                                                                                                                       [36m⠁[0m  (0s)                                                                                                       [2K[36m⠁[0m Requesting sandbox... (0s)                                                                                  [2K[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Requesting sandbox... (0s)                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [36m⠁[0m Pulling image... (0s)                                                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [1A[2K[1B[2K[1A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.4[0m (0s)                                                        [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Pulling image... [2mopenshell-training/tools:0.1.12[0m (0s)                                                       [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠉[0m Starting sandbox... (0s)                                                                                    [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠁[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠉[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
@@ -61,17 +61,11 @@ echo  echo-api  1                 0
 [32;1m✓[0m Image already present [2m(0s)[0m
 [36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠂[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
-[32;1m✓[0m Image already present [2m(0s)[0m
-[36m⠒[0m Starting sandbox... [2mContainer created[0m (1s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
+[36m⠒[0m Starting sandbox... [2mContainer created[0m (0s)                                                                  [2A[2K[1B[2K[1B[2K[2A[32;1m✓[0m Sandbox allocated [2m(0s)[0m
 [32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [1A[2K[1B[2K[1A[32;1m✓[0m Image already present [2m(0s)[0m                                                                                  [2K
 [36m# Inside the sandbox: only a placeholder[0m
 [32m$ [0m[1mopenshell sandbox exec -n cred -- sh -c 'echo "$DEMO_API_TOKEN"'[0m
-^@openshell:resolve:env:v18074269581185889790_DEMO_API_TOKEN
+^@openshell:resolve:env:v12415195055134628625_DEMO_API_TOKEN
 
 [36m# At the bound endpoint the real secret appears on the wire[0m
 [32m$ [0m[1mopenshell sandbox exec -n cred -- sh -c 'curl -s -H "Authorization: Bearer $DEMO_API_TOKEN" https://httpbin.org/headers | jq -r .headers.Authorization'[0m
@@ -93,8 +87,8 @@ Bearer rotated-5678
 
 [36m# Clean up[0m
 [32m$ [0m[1mopenshell sandbox delete cred && openshell provider delete echo && openshell profile delete echo-api[0m
-[32;1m✓[0m Sandbox cred deletion accepted; cleanup is pending
+[32;1m✓[0m Deleted sandbox cred
 [32;1m✓[0m Deleted provider echo
 [32;1m✓[0m Deleted provider profile echo-api
 
-Script done on 2026-10-17 13:07:59+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-19 00:15:16+00:00 [COMMAND_EXIT_CODE="0"]

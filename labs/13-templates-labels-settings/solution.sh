@@ -4,7 +4,7 @@ source "$(dirname "$0")/../../scripts/autoplay.sh"
 
 say "Lab 13 — Templates, labels, and settings"
 run_quiet 'openshell sandbox delete t-dev t-prod; openshell sandbox template delete training-tools'
-run 'openshell sandbox template create training-tools --image openshell-training/tools:0.1.4 --cpu 1 --memory 1Gi --env COURSE=openshell-training --label course=openshell-training'
+run 'openshell sandbox template create training-tools --image openshell-training/tools:0.1.12 --cpu 1 --memory 1Gi --env COURSE=openshell-training --label course=openshell-training'
 run 'openshell sandbox template list'
 run 'openshell sandbox create --name t-dev --template training-tools --label env=dev --label team=a --no-auto-providers --detach'
 run 'openshell sandbox create --name t-prod --template training-tools --label env=prod --label team=a --no-auto-providers --detach'

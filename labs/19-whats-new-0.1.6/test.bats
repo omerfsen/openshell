@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# Lab 19 (bonus): the host runs 0.1.6 and its new features behave as the lab says.
+# Lab 19 (bonus): the 0.1.5 and 0.1.6 features behave as the lab says.
 
 load ../../tests/helpers
 
@@ -15,13 +15,13 @@ teardown_file() {
   delete_sandbox lab19-bad
 }
 
-@test "CLI and gateway are 0.1.6 and still use mTLS" {
+@test "CLI and gateway are the course version and use mTLS" {
   run openshell --version
-  [[ "$output" == *"0.1.6"* ]]
+  [[ "$output" == "openshell ${TRAINING_VERSION}" ]]
   run openshell status
   [[ "$output" == *"Status: Connected"* ]]
   [[ "$output" == *"mTLS"* ]]
-  [[ "$output" == *"Version: 0.1.6"* ]]
+  [[ "$output" == *"Version: ${TRAINING_VERSION}"* ]]
 }
 
 @test "a request with no credential is refused as UNAUTHENTICATED" {
@@ -73,8 +73,17 @@ teardown_file() {
   [ "$status" -eq 0 ]
 }
 
-@test "the push config preflights and sets config_delivery_mode" {
+@test "the push drop-in preflights and sets config_delivery_mode" {
   run openshell-gateway config preflight --path "$BATS_TEST_DIRNAME/gateway-push.toml"
   [ "$status" -eq 0 ]
   grep -q '^config_delivery_mode *= *"push"' "$BATS_TEST_DIRNAME/gateway-push.toml"
+}
+
+@test "the push drop-in merges over the base config" {
+  dir="$BATS_TEST_TMPDIR/gateway.d"
+  mkdir -p "$dir"
+  cp "$BATS_TEST_DIRNAME/gateway-push.toml" "$dir/50-push.toml"
+  run openshell-gateway config preflight --path "$REPO_ROOT/labs/01-install-and-gateway/gateway.toml" --config-dir "$dir"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"merged"*"50-push.toml"* ]]
 }

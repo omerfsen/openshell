@@ -1,6 +1,6 @@
 # OpenShell Hands-On: a self-paced training
 
-A practical, lab-by-lab course on **[NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell)**,
+A practical, lab-by-lab course on **[OpenShell](https://github.com/ai-openshell/openshell)**,
 the open-source runtime that lets autonomous AI agents read files, call APIs, and use
 credentials **without** unrestricted access to your data, secrets, or network.
 
@@ -12,11 +12,17 @@ Every lab has three parts: a document that explains and walks you through it, an
 **check** (`bats`) that proves your sandbox behaves as the lab says, and a **solution replay**
 you can watch or run.
 
-> **Version.** This course is written and tested against **OpenShell 0.1.4** (stable release
-> `v0.1.4`, tagged 2026-10-13, commit `5a7728c30`) with the `openshell==0.1.4` Python SDK, on
-> Ubuntu 24.04.4 LTS (kernel 6.8) with Docker Engine 29.9. Lab 01 pins the install to that
+> **Version.** This course is written and tested against **OpenShell 0.1.12** (stable release
+> `v0.1.12`, tagged 2026-12-08, commit `2b9b5356`) with the `openshell==0.1.12` Python SDK, on
+> Ubuntu 24.04.5 LTS (kernel 6.8) with Docker Engine 29.9. Lab 01 pins the install to that
 > version. OpenShell releases most weeks, so if you use a newer version, expect small
 > differences in output.
+>
+> 0.1.12 is the newest release you can install on Ubuntu today. v0.1.13 (2026-12-16) no
+> longer ships `.deb` packages or the Docker driver; packaging moved to
+> [ai-openshell/packages](https://github.com/ai-openshell/packages), which has no stable
+> release yet. The project also moved from `NVIDIA/OpenShell` to
+> [`ai-openshell/openshell`](https://github.com/ai-openshell/openshell) (old links redirect).
 >
 > *Community training material, not an official NVIDIA product.*
 
@@ -82,10 +88,14 @@ All commands run from the repository root.
 | 16 | [Protocol-aware rules](labs/16-protocol-rules/README.md) | GraphQL operations, **MCP tool calls**, WebSocket, raw TCP | L7 protocols |
 | 17 | [Capstone: run a real AI agent](labs/17-run-an-agent/README.md) | OpenCode + OpenRouter (free model) under policy, granting access as it asks | Everything together |
 | 18 | [Clean up, upgrade, uninstall](labs/18-cleanup/README.md) | Cleanup script, upgrades, uninstall, where to go next | Operations |
-| 19 | [Bonus: upgrade to 0.1.6 and what's new](labs/19-whats-new-0.1.6/README.md) | Upgrade and roll back, gateway auth audit events, `--env-from`, `--annotation`, suspend, push config delivery | 0.1.5 and 0.1.6 features |
+| 19 | [Bonus: new in 0.1.5 and 0.1.6](labs/19-whats-new-0.1.6/README.md) | Gateway auth audit events, `--env-from`, `--annotation`, suspend, push config delivery | 0.1.5 and 0.1.6 features |
+| 20 | [Bonus: lint policies and trace requests](labs/20-policy-lint-and-request-ids/README.md) | `policy lint` offline, `X-OpenShell-Request-ID`, which policy decided a request, policy generations | 0.1.9–0.1.12 features |
+| 21 | [Bonus: the gateway's audit trail](labs/21-gateway-audit-trail/README.md) | `gateway.d` drop-in configs, a record of every change, exec and setting capture, process exit events | 0.1.9–0.1.12 features |
+| 22 | [Bonus: persistent workspaces and image updates](labs/22-persistent-workspaces/README.md) | `/sandbox` in a Docker volume, change a stopped sandbox's image and keep its ID and files | 0.1.10 feature |
 
-Time: about **6–7 hours** in total. Labs 00–08 are the core path (~3 hours). After Lab 08,
-the labs are mostly independent: pick the ones you need.
+Time: about **6–7 hours** in total, plus about an hour for the bonus labs 19–22. Labs 00–08
+are the core path (~3 hours). After Lab 08, the labs are mostly independent: pick the ones you
+need. Labs 19–22 cover features added after the course was first written for 0.1.4.
 
 **Not covered hands-on** (needs more than one VM): Kubernetes/Helm, the MicroVM and Podman
 runtimes, OIDC authentication, credential refresh and token exchange, middleware and
@@ -106,7 +116,7 @@ labs/NN-name/
 images/            workload images (tools image, image with a baked-in policy)
 scripts/           host check, autoplay helper, recorder, cleanup
 tests/helpers.bash shared test helpers
-VERSION            the OpenShell version the course targets (0.1.4)
+VERSION            the OpenShell version the course targets (0.1.12)
 ```
 
 ## Make targets
@@ -139,10 +149,10 @@ so you need outbound internet access. Lab 17's live agent test runs only when
 ## References
 
 - OpenShell source and docs at the course version:
-  [github.com/NVIDIA/OpenShell/tree/v0.1.4](https://github.com/NVIDIA/OpenShell/tree/v0.1.4)
-  ([docs/](https://github.com/NVIDIA/OpenShell/tree/v0.1.4/docs))
+  [github.com/ai-openshell/openshell/tree/v0.1.12](https://github.com/ai-openshell/openshell/tree/v0.1.12)
+  ([docs/](https://github.com/ai-openshell/openshell/tree/v0.1.12/docs))
 - Published documentation: [docs.nvidia.com/openshell](https://docs.nvidia.com/openshell/latest/index.html)
-- Upstream examples: [examples/](https://github.com/NVIDIA/OpenShell/tree/v0.1.4/examples)
+- Upstream examples: [examples/](https://github.com/ai-openshell/openshell/tree/v0.1.12/examples)
 
 ## License
 

@@ -1,17 +1,19 @@
-# Lab 19 (bonus) — Upgrade to 0.1.6 and what's new
+# Lab 19 (bonus) — New in 0.1.5 and 0.1.6: gateway auth, sandbox flags, push config
 
-**Goal:** move your machine from OpenShell **0.1.4** to **0.1.6**, check that nothing broke,
-and try the new features you can run on one machine.
+**Goal:** try the 0.1.5 and 0.1.6 features you can run on one machine: the gateway's
+authentication rule and audit events, two new `sandbox create` flags, suspend, and push-based
+config delivery.
 **Time:** ~20 minutes. **Prerequisite:** the course (at least Labs 01–07).
 
-Labs 00–18 are written and tested against 0.1.4. This lab is the exception: it upgrades the
-host, so run it last, or roll back afterwards (section 7).
+The course started on 0.1.4, and this lab first covered the upgrade to 0.1.6. The course now
+targets 0.1.12, so these features are already on your machine. Labs 20–22 cover what came
+after.
 
-## What changed between 0.1.4 and 0.1.6
+## What changed in 0.1.5 and 0.1.6
 
-Two releases: [v0.1.5](https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.5)
-(2026-10-20) and [v0.1.6](https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.6)
-(2026-10-27). The ones this lab covers:
+[v0.1.5](https://github.com/ai-openshell/openshell/releases/tag/v0.1.5) (2026-10-20) and
+[v0.1.6](https://github.com/ai-openshell/openshell/releases/tag/v0.1.6) (2026-10-27). The
+ones this lab covers:
 
 | Release | Change | Section |
 |---|---|---|
@@ -25,50 +27,33 @@ Two releases: [v0.1.5](https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.5)
 Others you should know about but cannot try on one Docker host: OCSF files renamed from
 `openshell-ocsf.*.log` to `*.jsonl` (update your log collector patterns), OCSF events over
 OTLP, MicroVM bind mounts, a shared supervisor on Kubernetes (experimental), and new Helm
-values. Read both release notes before upgrading a real deployment.
+values.
 
-## 1. Upgrade
+## 1. The gateway must authenticate someone
 
-Clean up first, so no 0.1.4 sandbox is left running when the supervisor changes. 0.1.6
-changes which side opens the control connection, and the release notes say to upgrade the
-gateway and the sandbox runtime together:
+Since 0.1.6, a gateway refuses to start unless OIDC, mTLS, or gateway JWTs are configured. The
+local Debian/Ubuntu gateway uses mTLS, so it starts, and its log says so:
 
 ```shell
-scripts/cleanup.sh
-mkdir -p ~/openshell-0.1.4-backup &&
-  cp -a ~/.local/state/openshell ~/.config/openshell ~/openshell-0.1.4-backup/   # for section 7
-curl -LsSf https://raw.githubusercontent.com/NVIDIA/OpenShell/v0.1.6/install.sh |
-  OPENSHELL_VERSION=v0.1.6 sh
-openshell --version          # openshell 0.1.6
-openshell status
+openshell status | grep -E 'Status|Authentication|Version'
+journalctl --user -u openshell-gateway -b | grep -o 'mTLS user authentication enabled' | tail -1
 ```
 
 ```text
   Status: Connected
   Authentication: Authenticated (mTLS transport)
-  Version: 0.1.6
+  Version: 0.1.12
+mTLS user authentication enabled
 ```
 
-The installer upgrades the `.deb`, restarts the user service and registers the gateway again
-(`local gateway already exists; removing and re-adding it`).
-
-**The new auth rule.** 0.1.6 gateways refuse to start unless OIDC, mTLS, or gateway JWTs are
-configured. The local Debian/Ubuntu gateway already uses mTLS, so nothing changes here. The
-gateway log says so at startup:
-
-```shell
-journalctl --user -u openshell-gateway -b | grep 'authentication enabled'
-# INFO openshell_server::cli: mTLS user authentication enabled
-```
-
-A gateway you configured yourself with no auth at all will stop starting after the upgrade.
-For trusted local development only, `allow_unauthenticated_users = true` under
-`[openshell.gateway.auth]` brings back the old behavior.
+A gateway you configured yourself with no auth at all will not start. For trusted local
+development only, `allow_unauthenticated_users = true` under `[openshell.gateway.auth]` brings
+back the old behavior, and since 0.1.8 `config preflight` warns when it is set.
 
 ## 2. The gateway audits who it lets in
 
-The gateway now writes OCSF Authentication events. Send it a request with no client
-certificate and no token. curl speaks enough gRPC for this:
+The gateway writes OCSF Authentication events. Send it a request with no client certificate
+and no token. curl speaks enough gRPC for this:
 
 ```shell
 curl -sk --http2 -i -X POST -H 'content-type: application/grpc' -H 'te: trailers' \
@@ -97,15 +82,16 @@ You also see `ALLOWED` lines: the first time the gateway accepts a credential (y
 client certificate, a sandbox's JWT), it records one logon. Repeated requests with the same
 credential log nothing, so supervisor polling does not flood the log. The events never
 contain the credential itself. In a SIEM, select rejected requests with `status_id: 2`.
+Lab 21 shows the other half of the gateway's audit trail: a record of every change.
 
-## 3. Two new `sandbox create` flags
+## 3. Two `sandbox create` flags
 
 **`--env-from KEY[=ENVVAR]`** sets a sandbox environment variable from the CLI's own
 environment, so the value never appears on the command line, in shell history, or in `ps`:
 
 ```shell
 export LAB19_TOKEN=demo-value-19
-openshell sandbox create --name lab19-new --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name lab19-new --from openshell-training/tools:0.1.12 \
   --no-auto-providers --detach \
   --env-from LAB19_TOKEN --env-from API_TOKEN=LAB19_TOKEN \
   --annotation team=platform --annotation 'note=has spaces / and ='
@@ -130,8 +116,9 @@ The CLI notices the name and warns you:
   To hide it from the agent, use a provider instead of --env.
 ```
 
-That warning is right: this is still a plain environment variable, and the agent can read it. For a real secret, a
-provider (Lab 08) is better, because the agent only ever sees a placeholder.
+That warning is right: this is still a plain environment variable, and the agent can read
+it. For a real secret, a provider (Lab 08) is better, because the agent only ever sees a
+placeholder.
 
 **`--annotation KEY=VALUE`** attaches non-secret metadata. Values may contain `/`, spaces and
 `=`:
@@ -147,7 +134,7 @@ openshell sandbox get lab19-new | sed -n '/Annotations/,/Conditions/p' | grep -v
 ```
 
 The `internal.openshell.ai/` keys you filtered out belong to OpenShell itself (auth epoch,
-token ID, runtime generation). Since 0.1.5 you cannot set them:
+token ID, runtime generation). You cannot set them:
 
 ```text
 $ openshell sandbox create ... --annotation internal.openshell.ai/x=1
@@ -157,8 +144,8 @@ Error:   × code: 'Client specified an invalid argument', message: "annotations 
 
 ## 4. Suspend and resume
 
-0.1.6 adds `openshell sandbox suspend` (keep the sandbox's memory state, free its CPU) and
-`sandbox resume`. It needs a compute driver that supports it, and Docker does not:
+`openshell sandbox suspend` keeps the sandbox's memory state and frees its CPU; `sandbox
+resume` continues it. It needs a compute driver that supports it, and Docker does not:
 
 ```shell
 openshell sandbox suspend lab19-new
@@ -174,79 +161,50 @@ keeps running. Use `sandbox stop` / `start` (Lab 02) on Docker.
 
 ## 5. Policy changes in about a second
 
-Up to 0.1.4, supervisors **poll** the gateway for policy and settings about every 10 seconds.
-That is why Lab 07's `--wait` takes so long. 0.1.5 adds **push** delivery over the existing
+By default, supervisors **poll** the gateway for policy and settings about every 10 seconds.
+That is why Lab 07's `--wait` takes so long. 0.1.5 added **push** delivery over the existing
 supervisor session. Polling is still the default, so measure it first:
 
 ```shell
-openshell sandbox create --name lab19-cfg --from openshell-training/tools:0.1.4 \
+openshell sandbox create --name lab19-cfg --from openshell-training/tools:0.1.12 \
   --policy labs/07-policy-lifecycle/policy.yaml --no-auto-providers --detach
 time openshell policy update lab19-cfg --rule-name r1 --binary /usr/bin/curl \
   --add-endpoint example1.com:443 --wait
 ```
 
 Expect anything up to about 10 seconds, depending on where the change lands in the poll
-cycle. On the test machine, three runs back to back took **10.1 s** each, and the recorded
-solution took 4.1 s. Now switch the gateway to push.
-[`gateway-push.toml`](gateway-push.toml) is the Lab 01 config plus one line,
-`config_delivery_mode = "push"`. If you already have a `gateway.toml`, add that line under
-`[openshell.gateway]` instead of copying:
+cycle. Now switch the gateway to push with a **drop-in config**. Since 0.1.12 the gateway
+merges every `*.toml` file in `~/.config/openshell/gateway.d/` over its base config, in name
+order, so you add one setting without touching anything else (Lab 21 goes deeper).
+[`gateway-push.toml`](gateway-push.toml) holds just that setting:
 
 ```shell
+cat labs/19-whats-new-0.1.6/gateway-push.toml
 openshell-gateway config preflight --path labs/19-whats-new-0.1.6/gateway-push.toml && echo valid
-cp labs/19-whats-new-0.1.6/gateway-push.toml ~/.config/openshell/gateway.toml
+mkdir -p ~/.config/openshell/gateway.d
+cp labs/19-whats-new-0.1.6/gateway-push.toml ~/.config/openshell/gateway.d/50-push.toml
+openshell-gateway config preflight      # config: merged .../gateway.d/50-push.toml
 systemctl --user restart openshell-gateway
-openshell status | grep Status        # wait for Connected, and for lab19-cfg to be Ready
+openshell sandbox list                  # wait for lab19-cfg to be Ready again
 time openshell policy update lab19-cfg --rule-name r2 --binary /usr/bin/curl \
   --add-endpoint example2.com:443 --wait
 ```
 
-Every run, including the recording: **1.1 s**. Supervisors that cannot take pushed
-config keep polling, so mixing versions is safe. Remove the file and restart the gateway to
-go back to polling.
+On the test machine, every push run took **1.0 s**, against up to 10 s with polling. The
+supervisor's session line in the gateway log changes from `config_push=false` to
+`config_push=true`. Supervisors that cannot take pushed config keep polling, so mixing
+versions is safe.
 
 ## 6. Clean up
 
 ```shell
 openshell sandbox delete lab19-new lab19-cfg
-rm ~/.config/openshell/gateway.toml && systemctl --user restart openshell-gateway
+rm ~/.config/openshell/gateway.d/50-push.toml && systemctl --user restart openshell-gateway
 ```
-
-## 7. Roll back to 0.1.4 (to redo Labs 00–18)
-
-The installer only moves forward. Rerunning it with `OPENSHELL_VERSION=v0.1.4` downloads the
-package and then stops, because apt will not downgrade without being told to:
-
-```text
-E: Packages were downgraded and -y was used without --allow-downgrades.
-```
-
-The host stays on 0.1.6. Download the 0.1.4 package yourself, check it, and allow the
-downgrade explicitly:
-
-```shell
-scripts/cleanup.sh
-mkdir -p /tmp/os014 && cd /tmp/os014
-gh release download v0.1.4 -R NVIDIA/OpenShell \
-  -p 'openshell_0.1.4-1_amd64.deb' -p 'openshell-checksums-sha256.txt'
-grep 'openshell_0.1.4-1_amd64.deb' openshell-checksums-sha256.txt | sha256sum -c -
-sudo apt-get install -y --allow-downgrades ./openshell_0.1.4-1_amd64.deb
-systemctl --user restart openshell-gateway
-cd - && openshell --version && openshell status
-```
-
-On arm64, use `openshell_0.1.4-1_arm64.deb`. Without `gh`, download the same two files from
-the [v0.1.4 release page](https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.4).
-
-On the test machine, the 0.1.4 gateway started on the database 0.1.6 had used, and the Lab 02
-and Lab 07 checks passed again (16 of 16). Run `scripts/cleanup.sh` before downgrading, so no
-sandbox created by 0.1.6 is left behind. If the gateway refuses to start, stop it, restore
-the backup from section 1 into `~/.local/state/openshell` and `~/.config/openshell`, and
-start it again.
 
 ## Watch the solution
 
-Every step of this lab, typed and run against a real 0.1.6 gateway:
+Every step of this lab, typed and run against a real gateway:
 
 ```shell
 make replay LAB=19          # scriptreplay (util-linux, preinstalled)
@@ -254,10 +212,10 @@ make replay-cast LAB=19     # asciinema
 labs/19-whats-new-0.1.6/solution.sh   # replay it live against your own gateway (PAUSE=0 for full speed)
 ```
 
-The solution starts after the upgrade: it does not run the installer.
-
 ## Check your work
 
 ```shell
 bats labs/19-whats-new-0.1.6/test.bats
 ```
+
+**Next:** [Lab 20 — Lint policies and trace requests](../20-policy-lint-and-request-ids/README.md)

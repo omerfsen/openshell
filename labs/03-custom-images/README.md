@@ -25,8 +25,8 @@ doesn't matter. What it enforces about images:
 `wget`, `git`, `jq`, `python3`, `dig`, and `nc`. Those are the clients the network labs need.
 
 ```shell
-docker build -t openshell-training/tools:0.1.4 images/tools
-openshell sandbox create --name tools --from openshell-training/tools:0.1.4 --no-auto-providers --detach
+docker build -t openshell-training/tools:0.1.12 images/tools
+openshell sandbox create --name tools --from openshell-training/tools:0.1.12 --no-auto-providers --detach
 openshell sandbox exec -n tools -- sh -c 'id; command -v curl python3 git'
 ```
 
@@ -64,8 +64,8 @@ openshell sandbox delete rooty
 lets `curl` call exactly one endpoint, `GET https://postman-echo.com/get`:
 
 ```shell
-docker build -t openshell-training/baked-policy:0.1.4 images/baked-policy
-openshell sandbox create --name baked --from openshell-training/baked-policy:0.1.4 \
+docker build -t openshell-training/baked-policy:0.1.12 images/baked-policy
+openshell sandbox create --name baked --from openshell-training/baked-policy:0.1.12 \
   --no-auto-providers --detach
 openshell sandbox exec -n baked -- curl -s https://postman-echo.com/get; echo
 openshell sandbox exec -n baked -- curl -s -o /dev/null -w '%{http_code}\n' https://postman-echo.com/headers   # 403

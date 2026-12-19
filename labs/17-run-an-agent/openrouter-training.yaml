@@ -1,5 +1,5 @@
 # OpenRouter provider profile for the training, adapted from NVIDIA's example
-# (providers/openrouter.yaml at v0.1.4). Changes: a separate id, and curl added
+# (providers/openrouter.yaml, first at v0.1.4, unchanged in shape at v0.1.12). Changes: a separate id, and curl added
 # to `binaries` so you can test the credential path before running an agent.
 #
 # Credential scope: OPENROUTER_API_KEY, sent as a bearer token to openrouter.ai

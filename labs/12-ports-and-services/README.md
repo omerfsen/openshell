@@ -24,7 +24,7 @@ sandbox **opens**.
 Make the server the sandbox's main process:
 
 ```shell
-openshell sandbox create --name web --from openshell-training/tools:0.1.4 --no-auto-providers --detach \
+openshell sandbox create --name web --from openshell-training/tools:0.1.12 --no-auto-providers --detach \
   -- python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp
 openshell sandbox exec -n web -- sh -c 'echo "<h1>hello from a sandbox</h1>" > /tmp/index.html'
 openshell sandbox exec -n web -- curl -s http://127.0.0.1:8000/

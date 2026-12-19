@@ -1,0 +1,71 @@
+Script started on 2026-12-19 01:10:21+00:00 [COMMAND="stty cols 110 rows 32 2>/dev/null; labs/20-policy-lint-and-request-ids/solution.sh" <not executed on terminal>]
+
+[36m# Lab 20 — Lint policies and trace requests[0m
+[32m$ [0m[1mopenshell sandbox delete trace[0m
+
+[36m# Lint a policy offline, before any gateway sees it[0m
+[32m$ [0m[1mopenshell policy lint labs/20-policy-lint-and-request-ids/policy.yaml[0m
+Policy is valid (offline): labs/20-policy-lint-and-request-ids/policy.yaml
+Gateway checks for providers, external middleware, images and drivers are not run.
+[32m$ [0m[1mopenshell policy lint labs/20-policy-lint-and-request-ids/broken-policy.yaml[0m
+Error:   [31m×[0m policy is invalid:
+  [31m│[0m - network policies 'echo_again' endpoint[0] (postman-echo.com:443) and 'echo_api' endpoint[0] (postman-
+  [31m│[0m echo.com:443) overlap on port(s) 443 with conflicting metadata: enforcement=2 vs 1
+  [31m│[0m - network policy 'anywhere': invalid host wildcard '*'; middle DNS label wildcards must be the entire
+  [31m│[0m label '*' and recursive '**' is only allowed as the entire first label
+  [31m│[0m - network policy 'echo_api': endpoint 0 has invalid L7 configuration: rules and access are mutually
+  [31m│[0m exclusive
+
+[2m[exit 1][0m
+
+[36m# Create a sandbox with the valid policy; lint what the gateway stored[0m
+[32m$ [0m[1mopenshell sandbox create --name trace --from openshell-training/tools:0.1.12 --policy labs/20-policy-lint-and-request-ids/policy.yaml --no-auto-providers --detach | tail -1[0m
+  [0.0s] Requesting compute...
+[32m$ [0m[1mopenshell policy get trace --base --output json | jq '.policy' > /tmp/trace-policy.json && openshell policy lint /tmp/trace-policy.json[0m
+Policy is valid (offline): /tmp/trace-policy.json
+Gateway checks for providers, external middleware, images and drivers are not run.
+
+[36m# Every inspected response carries a request ID[0m
+[32m$ [0m[1mopenshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null https://postman-echo.com/get | grep -iE '^(HTTP|x-openshell)'[0m
+HTTP/1.1 200 OK
+x-openshell-request-id: 2c3222ff-1736-4164-bc52-568b7a062510
+[32m$ [0m[1mopenshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null -X POST https://postman-echo.com/post | grep -iE '^(HTTP|x-openshell)'[0m
+HTTP/1.1 403 Forbidden
+X-OpenShell-Policy: echo_api
+x-openshell-request-id: b6027388-9a71-4f0e-aeec-e7215cc141b2
+[32m$ [0m[1mopenshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null https://postman-echo.com/headers | grep -iE '^(HTTP|x-openshell)'[0m
+HTTP/1.1 403 Forbidden
+X-OpenShell-Policy: echo_api
+x-openshell-request-id: 685cac55-b062-4c29-b8a3-ab1c3a0abb4c
+
+[36m# Which policy decided each request?[0m
+[32m$ [0m[1msleep 2; openshell logs trace --since 5m --source sandbox 2>/dev/null | grep -oE 'HTTP:[A-Z]+ .*engine:l7\]'[0m
+HTTP:GET [INFO] ALLOWED GET https://postman-echo.com/get [policy:echo_api engine:l7]
+HTTP:POST [MED] DENIED POST https://postman-echo.com/post [policy:- engine:l7]
+HTTP:GET [MED] DENIED GET https://postman-echo.com/headers [policy:echo_api engine:l7]
+
+[36m# Join one request ID to its full OCSF record[0m
+[32m$ [0m[1mopenshell settings set trace --key ocsf_json_enabled --value true; sleep 12[0m
+[32;1m✓[0m Set sandbox setting ocsf_json_enabled=true for trace (revision 1)
+[32m$ [0m[1mRID=$(openshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null -X POST https://postman-echo.com/post | tr -d '\r' | awk -F': ' 'tolower($1)=="x-openshell-request-id" {print $2}'); echo "$RID" > /tmp/trace-rid; echo "request ID: $RID"[0m
+request ID: f00ab579-e8ff-4ce3-836c-c9f7f49b6767
+[32m$ [0m[1msleep 2; SUP=$(docker ps --format '{{.Names}}' | grep -- '--trace-.*-supervisor$'); docker logs --since 2m "$SUP" 2>&1 | grep ' OCSF-JSON ' | sed 's/.* OCSF-JSON //' | jq -c --arg rid "$(cat /tmp/trace-rid)" 'select(.metadata.correlation_uid == $rid) | {class_name, action, rule: .firewall_rule, matched: .unmapped.matched_policies, request_id: .metadata.correlation_uid}'[0m
+[1;39m{[0m[1;34m"class_name"[0m[1;39m:[0m[0;32m"HTTP Activity"[0m[1;39m,[0m[1;34m"action"[0m[1;39m:[0m[0;32m"Denied"[0m[1;39m,[0m[1;34m"rule"[0m[1;39m:[0m[1;39m{[0m[1;34m"name"[0m[1;39m:[0m[0;32m"-"[0m[1;39m,[0m[1;34m"type"[0m[1;39m:[0m[0;32m"l7"[0m[1;39m,[0m[1;34m"version"[0m[1;39m:[0m[0;32m"1"[0m[1;39m}[0m[1;39m,[0m[1;34m"matched"[0m[1;39m:[0m[1;39m[][0m[1;39m,[0m[1;34m"request_id"[0m[1;39m:[0m[0;32m"f00ab579-e8ff-4ce3-836c-c9f7f49b6767"[0m[1;39m}[0m
+
+[36m# Change the policy: the generation in firewall_rule.version moves on[0m
+[32m$ [0m[1mopenshell policy update trace --rule-name echo_api --binary /usr/bin/curl --add-allow 'postman-echo.com:443:POST:/post' --wait | tail -1[0m
+! expanded access preset 'read-only' to explicit rules for endpoint postman-echo.com:443
+✓ Policy version 2 submitted (hash: 00110741cb5e)
+✓ Policy version 2 loaded (active version: 2)
+[32m$ [0m[1mRID=$(openshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null -X POST https://postman-echo.com/post | tr -d '\r' | awk -F': ' 'tolower($1)=="x-openshell-request-id" {print $2}'); echo "$RID" > /tmp/trace-rid; echo "request ID: $RID"[0m
+request ID: c846c540-00bb-48b2-9a85-5989330d312d
+[32m$ [0m[1msleep 2; SUP=$(docker ps --format '{{.Names}}' | grep -- '--trace-.*-supervisor$'); docker logs --since 2m "$SUP" 2>&1 | grep ' OCSF-JSON ' | sed 's/.* OCSF-JSON //' | jq -c --arg rid "$(cat /tmp/trace-rid)" 'select(.metadata.correlation_uid == $rid) | {class_name, action, rule: .firewall_rule, matched: .unmapped.matched_policies}'[0m
+[1;39m{[0m[1;34m"class_name"[0m[1;39m:[0m[0;32m"HTTP Activity"[0m[1;39m,[0m[1;34m"action"[0m[1;39m:[0m[0;32m"Allowed"[0m[1;39m,[0m[1;34m"rule"[0m[1;39m:[0m[1;39m{[0m[1;34m"name"[0m[1;39m:[0m[0;32m"echo_api"[0m[1;39m,[0m[1;34m"type"[0m[1;39m:[0m[0;32m"l7"[0m[1;39m,[0m[1;34m"version"[0m[1;39m:[0m[0;32m"2"[0m[1;39m}[0m[1;39m,[0m[1;34m"matched"[0m[1;39m:[0m[1;39m[[0m[0;32m"echo_api"[0m[1;39m][0m[1;39m}[0m
+[32m$ [0m[1mSUP=$(docker ps --format '{{.Names}}' | grep -- '--trace-.*-supervisor$'); docker logs --since 5m "$SUP" 2>&1 | grep ' OCSF-JSON ' | sed 's/.* OCSF-JSON //' | jq -c 'select(.unmapped.active_generation != null) | {message, active_generation: .unmapped.active_generation}' | tail -2[0m
+{"message":"Policy reloaded successfully [policy_hash:00110741cb5ed4c2c06bba0a3862f70b9e7d545fa519964fe0ccadce8fd503ac]","active_generation":2}
+
+[36m# Clean up[0m
+[32m$ [0m[1mopenshell sandbox delete trace; rm -f /tmp/trace-policy.json /tmp/trace-rid[0m
+[32;1m✓[0m Sandbox trace deletion accepted; cleanup is pending
+
+Script done on 2026-12-19 01:12:53+00:00 [COMMAND_EXIT_CODE="0"]
