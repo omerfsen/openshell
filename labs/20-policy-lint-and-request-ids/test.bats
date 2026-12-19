@@ -96,14 +96,22 @@ ocsf_record() {
 }
 
 @test "a policy change advances the generation on later decisions" {
-  rid="$(request_id -X POST https://postman-echo.com/post)"
-  sleep 2
-  before="$(ocsf_record "$rid" | jq -r '.firewall_rule.version' | head -1)"
+  version_recorded() {
+    rid="$(request_id -X POST https://postman-echo.com/post)"
+    sleep 1
+    before="$(ocsf_record "$rid" | jq -r '.firewall_rule.version' | head -1)"
+    [[ "$before" =~ ^[0-9]+$ ]]
+  }
+  EVENTUALLY_TRIES=8 EVENTUALLY_DELAY=2 eventually version_recorded
   openshell policy update "$NAME" --rule-name echo_api --binary /usr/bin/curl \
     --add-allow 'postman-echo.com:443:POST:/post' --wait >/dev/null
-  rid="$(request_id -X POST https://postman-echo.com/post)"
-  sleep 2
-  record="$(ocsf_record "$rid")"
+  allowed_recorded() {
+    rid="$(request_id -X POST https://postman-echo.com/post)"
+    sleep 1
+    record="$(ocsf_record "$rid")"
+    [ -n "$record" ]
+  }
+  EVENTUALLY_TRIES=8 EVENTUALLY_DELAY=2 eventually allowed_recorded
   [ "$(jq -r '.action' <<<"$record" | head -1)" = "Allowed" ]
   [ "$(jq -r '.firewall_rule.name' <<<"$record" | head -1)" = "echo_api" ]
   after="$(jq -r '.firewall_rule.version' <<<"$record" | head -1)"

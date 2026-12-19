@@ -32,5 +32,5 @@ run "openshell logs audit --since 5m --source sandbox 2>/dev/null | grep -oE 'PR
 
 say "Clean up"
 run 'openshell sandbox delete audit'
-run 'rm ~/.config/openshell/gateway.d/60-audit.toml && systemctl --user restart openshell-gateway'
+run 'rm ~/.config/openshell/gateway.d/60-audit.toml ~/.local/state/openshell/gateway-ocsf.jsonl && systemctl --user restart openshell-gateway'
 run 'for i in $(seq 30); do openshell status 2>/dev/null | grep -q Connected && break; sleep 1; done; openshell status | grep Status'

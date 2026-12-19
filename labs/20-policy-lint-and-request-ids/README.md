@@ -12,7 +12,7 @@ response your agent got to the full audit record, and read which policy decided 
 | 0.1.9 | Every inspected HTTP response carries an `X-OpenShell-Request-ID` | 2 |
 | 0.1.9 | The same ID is `metadata.correlation_uid` in the OCSF record | 4 |
 | 0.1.12 | A request decision names the policy that decided it (`policy:<name>` or `policy:-`) | 3 |
-| 0.1.12 | `firewall_rule.version` is the policy generation; `unmapped.matched_policies` lists candidates | 4, 5 |
+| 0.1.12 | `firewall_rule.version` is the policy generation; `unmapped.matched_policies` lists the deciding policies | 4, 5 |
 
 ## 1. Lint a policy offline
 
@@ -129,6 +129,7 @@ Turn on the full OCSF JSON (Lab 14), make one denied request, and keep its ID:
 
 ```shell
 openshell settings set trace --key ocsf_json_enabled --value true
+sleep 12   # the supervisor picks the setting up on its next poll
 RID=$(openshell sandbox exec -n trace --no-login-shell -- curl -s -D - -o /dev/null \
   -X POST https://postman-echo.com/post | tr -d '\r' |
   awk -F': ' 'tolower($1)=="x-openshell-request-id" {print $2}')
@@ -152,7 +153,7 @@ f00ab579-e8ff-4ce3-836c-c9f7f49b6767
 
 `firewall_rule.name` is the deciding policy (`-` here), and `firewall_rule.version` is the
 **policy generation** that made the decision. `unmapped.matched_policies` lists the policies
-with a rule that matched the request: none here.
+that decided it: none here.
 
 ## 5. A policy change moves the generation on
 

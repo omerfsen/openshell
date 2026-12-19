@@ -37,6 +37,7 @@ supervisor_container() {
   log_has "$NAME" 'NET:OPEN .*DENIED /usr/bin/curl.*example\.com:443 \[policy:- engine:opa\] \[reason:'
 }
 
+# setup_file's `http_code ... example.com` is denied, so that exec's curl exits 7.
 @test "exec sessions are logged as process launch and exit events" {
   log_has "$NAME" 'PROC:LAUNCH \[INFO\] '
   log_has "$NAME" 'PROC:TERMINATE \[[A-Z]+\] .*\[exit:7\]'

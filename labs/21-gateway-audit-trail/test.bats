@@ -16,6 +16,7 @@ setup_file() {
   if [[ -f "$DROPIN" ]]; then
     cp "$DROPIN" "$BATS_FILE_TMPDIR/60-audit.toml.before"
   fi
+  [[ -e "$JSONL" ]] && touch "$BATS_FILE_TMPDIR/jsonl-existed"
   sed "s#@HOME@#$HOME#" "$BATS_TEST_DIRNAME/gateway-audit.toml" >"$DROPIN"
   # Only records from this run count; an earlier run may have left some.
   export START_MS="$(($(date +%s) * 1000))"
@@ -35,6 +36,7 @@ teardown_file() {
     rm -f "$DROPIN"
   fi
   restart_gateway
+  [[ -e "$BATS_FILE_TMPDIR/jsonl-existed" ]] || rm -f "$JSONL"
 }
 
 # Gateway API Activity records (class 6003) from this run, compact.
@@ -63,10 +65,9 @@ api_records() {
   [[ "$output" == *"OCSF API:DELETE"*"sandbox:lab21-no-such-sandbox"*"no_op:already_absent"* ]]
 }
 
-@test "the gateway writes its OCSF events to the JSONL file" {
+@test "the gateway writes this run's OCSF events to the JSONL file" {
   [ -s "$JSONL" ]
-  run jq -e -s 'length > 0' "$JSONL"
-  [ "$status" -eq 0 ]
+  [ -n "$(api_records)" ]
 }
 
 @test "capture_exec_command records the exec arguments" {

@@ -10,7 +10,7 @@ ran inside the sandbox.
 | Release | Change | Section |
 |---|---|---|
 | 0.1.9 | The gateway writes an OCSF API Activity record for every change: who, from where, what | 1 |
-| 0.1.10 | A request that changed nothing is marked (`no_op:already_absent`) | 4 |
+| 0.1.9 | A delete that found nothing is marked (`no_op:already_absent`) | 4 |
 | 0.1.10 | Opt-in capture of exec arguments and setting values | 2, 5 |
 | 0.1.12 | `gateway.d/*.toml` drop-in configs, merged over `gateway.toml` in name order | 2 |
 | 0.1.12 | The supervisor logs `PROC:LAUNCH` and `PROC:TERMINATE` with the exit code | 6 |
@@ -150,11 +150,13 @@ the gateway's record and the supervisor's answer "who ran what, and what happene
 
 ## 7. Clean up
 
-Take the drop-in away and restart; the gateway is back to its defaults:
+Take the drop-in away and restart; the gateway is back to its defaults. The JSON file stays
+until you delete it:
 
 ```shell
 openshell sandbox delete audit
-rm ~/.config/openshell/gateway.d/60-audit.toml && systemctl --user restart openshell-gateway
+rm ~/.config/openshell/gateway.d/60-audit.toml ~/.local/state/openshell/gateway-ocsf.jsonl
+systemctl --user restart openshell-gateway
 ```
 
 ## Watch the solution

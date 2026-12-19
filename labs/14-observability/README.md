@@ -46,12 +46,17 @@ openshell logs obs --since 5m --source gateway
 ```
 
 ```text
-PROC:LAUNCH [INFO] /usr/bin/bash(95)
-NET:OPEN [INFO] ALLOWED /usr/bin/curl(95) -> postman-echo.com:443 [policy:echo_api engine:opa]
+NET:LISTEN [INFO] 127.0.0.1:3128
+PROC:LAUNCH [INFO] /usr/bin/bash(79)
+NET:OPEN [INFO] 127.0.0.1:17670
+PROC:LAUNCH [INFO] /usr/bin/bash(89)
+NET:OPEN [INFO] ALLOWED /usr/bin/curl(92) -> postman-echo.com:443 [policy:echo_api engine:opa]
+HTTP:GET [INFO] ALLOWED GET https://postman-echo.com/get [policy:echo_api engine:l7] [http_event_kind:decision request_sequence:1]
+NET:OPEN [INFO] ALLOWED /usr/bin/curl(97) -> postman-echo.com:443 [policy:echo_api engine:opa]
 HTTP:POST [MED] DENIED POST https://postman-echo.com/get [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST postman-echo.com:443/get ...]
-PROC:TERMINATE [INFO] /usr/bin/bash(95) [exit:0]
 NET:REFUSE [MED] DENIED example.com [reason:policy_dns_ineligible]
-NET:OPEN [MED] DENIED /usr/bin/curl(100) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+NET:OPEN [MED] DENIED /usr/bin/curl(102) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+PROC:TERMINATE [INFO] /usr/bin/bash(89) [exit:7]
 ```
 
 `engine:opa` is the connection-level decision, and `engine:l7` is request inspection.
@@ -59,8 +64,10 @@ NET:OPEN [MED] DENIED /usr/bin/curl(100) -> example.com:443 [policy:- engine:opa
 connection level by `echo_api`, but no rule allowed or denied the request itself, so its
 decision shows `policy:-`. A request that a `deny_rules` entry blocks names that policy.
 Since 0.1.12, the supervisor also writes `PROC:LAUNCH` and `PROC:TERMINATE` (with the exit
-code) for each `exec`, SSH session and the sandbox entrypoint, and the pid in `curl(95)` is
-the real process (it was `0` before 0.1.10). A quick denial report:
+code) for each `exec`, SSH session and the sandbox entrypoint. Here `bash(79)` is the
+entrypoint and `bash(89)` the `exec` that ran the three curls; it ended with the last curl's
+exit code, 7, because example.com was refused. The pid in `curl(92)` is the real process (it
+was `0` before 0.1.10). A quick denial report:
 
 ```shell
 openshell logs obs --since 1h --source sandbox | grep DENIED | grep -oE '(NET|HTTP):[A-Z]+ .*' | sort | uniq -c

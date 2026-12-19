@@ -30,6 +30,7 @@ setup_file() {
   openshell sandbox create --name "$NAME" --from "$V1" --no-auto-providers --detach >/dev/null
   sx "$NAME" sh -c 'echo "notes from v1" > /sandbox/notes.txt'
   openshell sandbox get "$NAME" | awk '/^  Id:/ { print $2 }' >"$BATS_FILE_TMPDIR/id-before"
+  [ -s "$BATS_FILE_TMPDIR/id-before" ]
 }
 
 teardown_file() {
@@ -75,6 +76,7 @@ workspace_volume() {
 @test "an image update is refused while the sandbox runs" {
   run update_image "$V2"
   [ "$status" -ne 0 ]
+  [[ "$output" == *"refused: FAILED_PRECONDITION"* ]]
 }
 
 @test "a stopped sandbox takes the new image" {
@@ -93,6 +95,7 @@ workspace_volume() {
 }
 
 @test "the sandbox ID did not change" {
+  [ -s "$BATS_FILE_TMPDIR/id-before" ]
   run openshell sandbox get "$NAME"
   [[ "$output" == *"Id: $(cat "$BATS_FILE_TMPDIR/id-before")"* ]]
 }

@@ -9,9 +9,9 @@ the same gateway registration the CLI uses.
 
 OpenShell's API is gRPC. SDKs wrap it for **Python** (`openshell` on PyPI), **TypeScript**
 (`@ai-openshell/sdk`), **Go** (`github.com/ai-openshell/sdk-go`), and **Rust**
-(`openshell-sdk`). Use the SDK version that matches your gateway: **0.1.12** here. Since 0.1.8
-the Python, Go, and TypeScript SDKs live in their own repositories under
-[ai-openshell](https://github.com/ai-openshell); the old `@nvidia/openshell-sdk` and
+(`openshell-sdk`). Use the SDK version that matches your gateway: **0.1.12** here. The SDKs
+moved to their own repositories under [ai-openshell](https://github.com/ai-openshell): Python
+in 0.1.8, Go in 0.1.9, TypeScript in 0.1.10. The old `@nvidia/openshell-sdk` and
 `github.com/NVIDIA/OpenShell/sdk/go` names are deprecated.
 
 `SandboxClient.from_active_cluster()` reads the gateway the CLI selected (endpoint, mTLS
